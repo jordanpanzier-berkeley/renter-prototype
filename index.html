@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renter — prototype</title>
+<style>
+:root{
+  --wa-header:#008069; --wa-green:#25D366; --wa-action:#008069; --wa-bg:#EFEAE2;
+  --wa-in:#fff; --wa-out:#D9FDD3; --wa-notice:#FFEECD; --wa-composer:#F0F2F5; --wa-tick:#53BDEB;
+  --ink:#111B21; --ink2:#54656F;
+  --g0:#fff; --g50:#F7F7F7; --g100:#EDEDED; --g200:#D6D6D6; --g400:#9E9E9E; --g600:#616161; --g800:#2E2E2E; --g900:#1A1A1A;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:#E9E9E9;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block;flex:none}
+
+/* ---------- Shell ---------- */
+#app{min-height:100%;display:flex;justify-content:center;align-items:center;gap:48px;padding:32px}
+#nav{width:220px;align-self:center}
+#nav h1{font-size:20px;font-weight:700;margin-bottom:4px}
+#nav p{font-size:13px;color:var(--g600);margin-bottom:20px;line-height:1.4}
+#nav h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g600);margin:16px 0 6px}
+.jump{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px}
+.jump:hover{background:#fff}
+.jump b{font-size:11px;background:var(--g900);color:#fff;border-radius:10px;padding:2px 7px;font-weight:600}
+#phone{width:390px;height:844px;border-radius:48px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.18);flex:none}
+#screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:50;pointer-events:none}
+@media (max-width:760px){
+  #app{padding:0;display:block;height:100%}
+  #nav{display:none}
+  #phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}
+  #screen{border-radius:0}
+  .homebar{display:none}
+  .status{display:none!important}
+}
+
+/* ---------- Status bar ---------- */
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;font-size:15px;font-weight:600;flex:none}
+.status .ic{display:flex;gap:5px;align-items:center}
+.status.dark{background:var(--wa-header);color:#fff}
+
+/* ---------- WhatsApp ---------- */
+.wa-head{background:var(--wa-header);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 8px 8px 4px;flex:none}
+.wa-head .ib{width:40px;height:44px;display:grid;place-items:center;border-radius:50%}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--wa-header);flex:none}
+.wa-head .who{flex:1;min-width:0;line-height:1.2}
+.wa-head .who b{font-size:17px;font-weight:600;display:block}
+.wa-head .who span{font-size:13px;opacity:.85}
+#chatBody{flex:1;overflow-y:auto;background:var(--wa-bg);padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.notice{align-self:center;background:var(--wa-notice);color:#54656F;font-size:12.5px;padding:6px 10px;border-radius:8px;text-align:center;max-width:300px;display:flex;gap:6px;align-items:center}
+.chip-date{align-self:center;background:#fff;color:var(--ink2);font-size:12.5px;padding:5px 10px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.msg{max-width:82%;padding:7px 9px 6px;border-radius:9px;font-size:17px;line-height:1.35;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-line;position:relative;animation:pop .18s ease-out}
+.msg.in{align-self:flex-start;background:var(--wa-in);border-top-left-radius:2px}
+.msg.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.msg .meta{float:right;font-size:11px;color:#667781;margin:8px 0 -4px 10px;display:flex;gap:3px;align-items:center;white-space:nowrap}
+.msg .meta .tk{color:var(--wa-tick)}
+.msg.wide{width:82%}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.opts{align-self:flex-start;width:82%;display:flex;flex-direction:column;gap:4px;animation:pop .18s ease-out}
+.opt{background:#fff;color:var(--wa-action);min-height:44px;border-radius:9px;font-size:16px;font-weight:500;box-shadow:0 1px .5px rgba(0,0,0,.13);display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;text-align:center}
+.opt:active{background:#F5F6F6}
+.opts.done .opt{color:#A7B0B5;pointer-events:none}
+.opts.done .opt.picked{color:var(--wa-action);opacity:.6}
+.card-src{font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid #E9EDEF}
+.info{border-left:4px solid var(--g800);padding-left:10px}
+.info.rights{border-left-color:var(--wa-action)}
+.info .kick{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;gap:5px;align-items:center;margin-bottom:3px;color:var(--ink2)}
+.info.rights .kick{color:var(--wa-action)}
+.linkbtn{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--wa-action);font-weight:500;font-size:16px;min-height:44px;border-top:1px solid #E9EDEF;margin:8px -9px -6px;width:calc(100% + 18px)}
+.doc{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.04);border-radius:7px;padding:10px;margin-bottom:2px;white-space:normal}
+.doc .t{font-size:15px;font-weight:600}
+.doc .s{font-size:12.5px;color:var(--ink2)}
+.photo{width:240px;height:180px;background:#CFCFCF;border-radius:6px;display:grid;place-items:center;color:#777;margin-bottom:4px}
+.fwd{font-size:13px;color:#667781;font-style:italic;display:flex;gap:4px;align-items:center;margin-bottom:2px}
+.prog{height:4px;border-radius:2px;background:#E1E6E8;margin:8px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--wa-action);transition:width 2.2s linear}
+.prog-s{font-size:12.5px;color:var(--ink2)}
+.story{display:block;width:100%;text-align:left;white-space:normal}
+.story .who2{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.story .pic{width:32px;height:32px;border-radius:50%;background:#E9EDEF;display:grid;place-items:center;color:#8696A0}
+.story .n{font-size:14px;font-weight:600}
+.story .d{font-size:12px;color:var(--ink2)}
+.story .stt{font-weight:600;font-size:16px}
+.story .au{font-size:13px;color:var(--wa-action);display:flex;gap:4px;align-items:center;margin-top:3px}
+
+/* voice note */
+.vn{display:flex;flex-direction:column;gap:2px;min-width:250px}
+.vn .lab{font-size:12.5px;color:var(--wa-action);display:flex;gap:4px;align-items:center}
+.vn .row{display:flex;align-items:center;gap:8px}
+.vn .pp{width:36px;height:36px;display:grid;place-items:center;color:#54656F;margin-left:-4px}
+.vn .wave{flex:1;display:flex;align-items:center;gap:2px;height:28px}
+.vn .wave i{flex:1;background:#B7C0C5;border-radius:2px;min-width:2px}
+.vn .wave i.on{background:var(--wa-action)}
+.msg.out .vn .wave i{background:#9FC49A}
+.msg.out .vn .wave i.on{background:#3B8A3E}
+.vn .foot{display:flex;justify-content:space-between;font-size:11px;color:#667781}
+.vn .mic{width:26px;height:26px;border-radius:50%;background:var(--wa-green);color:#fff;display:grid;place-items:center}
+.heard{font-size:13px;color:var(--ink2);font-style:italic;white-space:normal;margin-top:4px}
+
+/* composer */
+#hint{display:none;margin:0 10px 6px;align-self:center;background:#fff;color:var(--wa-action);border:1.5px dashed var(--wa-action);border-radius:20px;padding:9px 14px;font-size:15px;font-weight:500;gap:6px;align-items:center;min-height:44px}
+#hint.on{display:flex}
+.comp-wrap{background:var(--wa-bg);padding:4px 6px 24px;flex:none;display:flex;flex-direction:column}
+.composer{display:flex;align-items:center;gap:6px}
+.field{flex:1;min-width:0;background:#fff;border-radius:24px;display:flex;align-items:center;min-height:48px;padding:0 6px 0 10px;gap:4px}
+.field input{flex:1;border:0;outline:0;font:inherit;font-size:17px;min-width:0;background:transparent}
+.field .ib{width:36px;height:44px;display:grid;place-items:center;color:#54656F}
+.field .ib.pulse,.send.pulse{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22);color:var(--wa-action)}}
+.send{width:48px;height:48px;border-radius:50%;background:var(--wa-action);color:#fff;display:grid;place-items:center;flex:none}
+.send.rec{background:#E53935}
+.recbar{flex:1;display:none;align-items:center;gap:10px;background:#fff;border-radius:24px;min-height:48px;padding:0 16px;font-size:16px}
+.recbar .dot{width:10px;height:10px;border-radius:50%;background:#E53935;animation:blink 1s infinite}
+.recbar .x{margin-left:auto;color:var(--ink2);font-size:14px;padding:10px 0 10px 10px}
+@keyframes blink{50%{opacity:.2}}
+.composer.recording .field{display:none}
+.composer.recording .recbar{display:flex}
+
+/* menu sheet */
+#sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;z-index:40;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .pane{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 12px 30px;max-height:80%;overflow:auto}
+#sheet h3{font-size:13px;color:var(--g600);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px}
+
+/* ---------- Flyer ---------- */
+#flyer{background:#fff;padding:40px 30px 30px;overflow:auto}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.brand .bi{width:30px;height:30px;border-radius:7px;background:var(--g900);color:#fff;display:grid;place-items:center}
+#flyer h2{font-size:38px;line-height:1.08;margin:44px 0 12px;letter-spacing:-.02em}
+#flyer .sub{color:var(--g600);font-size:16px;line-height:1.4}
+.sample{background:var(--g100);border-radius:14px;padding:12px;margin:34px 0 30px;display:flex;flex-direction:column;gap:8px}
+.sample div{font-size:14px;padding:8px 10px;border-radius:9px;max-width:85%;line-height:1.3}
+.sample .a{background:var(--g200);align-self:flex-end}
+.sample .b{background:#fff}
+.qr{display:flex;gap:16px;align-items:center;text-align:left;width:100%;border-radius:12px;padding:8px;margin:-8px}
+.qr:hover{background:var(--g50)}
+.qr b{font-size:20px;display:block;margin-bottom:4px}
+.qr span{font-size:14px;color:var(--g600);line-height:1.45}
+.qr .tap{display:inline-block;color:#fff!important;margin-top:8px;font-size:13px;font-weight:600;color:#fff;background:var(--g900);border-radius:14px;padding:4px 10px}
+#flyer small{display:block;color:var(--g600);font-size:13px;margin-top:36px}
+
+/* ---------- Web app (grayscale) ---------- */
+#web{background:var(--g50)}
+#web .status{background:#fff}
+.bbar{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;background:#fff;border-bottom:1px solid var(--g100);flex:none}
+.bbar .ib{width:44px;height:44px;display:grid;place-items:center}
+.bbar .u{flex:1;line-height:1.25}
+.bbar .u b{font-size:16px;font-weight:600;display:block}
+.bbar .u span{font-size:13px;color:var(--g600);display:flex;gap:3px;align-items:center}
+#page{flex:1;overflow-y:auto;padding:14px 16px 20px}
+.dock{display:flex;gap:8px;padding:12px 12px 28px;background:#fff;border-top:1px solid var(--g100);flex:none}
+.dock button{flex:1;min-height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600}
+.btn-o{border:1.5px solid var(--g900)!important;background:#fff}
+.btn-d{background:var(--g900)!important;color:#fff!important}
+.back{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500;min-height:44px;margin:-6px 0 0 -4px}
+.h1{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:2px 0 6px}
+.lead{font-size:16px;color:var(--g800);line-height:1.4}
+.muted{font-size:14px;color:var(--g600)}
+.listen{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--g200);background:#fff;border-radius:24px;padding:5px 16px 5px 5px;min-height:44px;font-size:15px;font-weight:500;margin:12px 0 16px}
+.pb{width:34px;height:34px;border-radius:50%;background:var(--g900);color:#fff;display:grid;place-items:center;flex:none}
+.pb.o{background:#fff;color:var(--g900);border:1.5px solid var(--g900)}
+.playing .pb{background:#000;outline:3px solid var(--g200)}
+.attn{border:2px solid var(--g900);border-radius:14px;padding:14px;background:#fff;margin-bottom:12px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:3px 6px;border-radius:3px;background:var(--g900);color:#fff;text-transform:uppercase}
+.tag.o{background:#fff;color:var(--g900);border:1px solid var(--g900)}
+.attn h3{font-size:20px;margin:8px 0 4px}
+.attn .go{width:100%;min-height:48px;border-radius:24px;margin-top:12px;font-weight:600;font-size:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid var(--g100);border-radius:12px;padding:14px;text-align:left;min-height:120px;display:flex;flex-direction:column}
+.tile .ico{width:36px;height:36px;border-radius:8px;background:var(--g100);display:grid;place-items:center;margin-bottom:14px}
+.tile b{font-size:16px}
+.tile span{font-size:13px;color:var(--g600);margin-top:4px}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g600);margin:4px 0 8px}
+.rows{background:#fff;border:1px solid var(--g100);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.irow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--g100);width:100%;text-align:left}
+.irow:last-child{border-bottom:0}
+.irow .tx{flex:1;min-width:0}
+.irow .l{font-size:13px;color:var(--g600)}
+.irow .v{font-size:17px;font-weight:600;margin:2px 0}
+.irow .s{font-size:12.5px;color:var(--g600)}
+.box{background:#fff;border:1px solid var(--g100);border-radius:12px;padding:14px;margin-bottom:12px}
+.box h4{font-size:16px;margin-bottom:8px}
+.box ol{padding-left:20px;font-size:15px;line-height:1.45;color:var(--g800)}
+.box ol li{margin-bottom:6px}
+.ai{border:1.5px dashed var(--g400);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.ai .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.edit{font-size:13px;color:var(--g600);display:flex;gap:4px;align-items:center;min-height:32px}
+[contenteditable=true]{outline:2px solid var(--g900);outline-offset:2px;border-radius:4px;background:#fff}
+.tlhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+.tlhead h3{font-size:20px}
+.pill{border:1.5px solid var(--g900);border-radius:22px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;display:flex;gap:4px;align-items:center;background:#fff}
+.legend{font-size:12px;color:var(--g600);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.legend span{display:flex;gap:5px;align-items:center}
+.dotf,.doth{width:9px;height:9px;border-radius:50%;background:var(--g900);display:inline-block;flex:none}
+.doth{background:#fff;border:1.5px solid var(--g600)}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1.5px;background:var(--g200)}
+.ti{position:relative;margin-bottom:10px;background:#fff;border:1px solid var(--g200);border-radius:10px;padding:10px 12px}
+.ti.ai2{border:1.5px dashed var(--g400)}
+.ti>.dotf,.ti>.doth{position:absolute;left:-22px;top:14px}
+.ti .d{font-size:12.5px;color:var(--g600)}
+.ti .t{font-size:15px;font-weight:600;margin:2px 0}
+.ti .b{font-size:14.5px;color:var(--g800);line-height:1.4}
+.ti .f{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--g600);margin-top:8px}
+.ti .pen{position:absolute;right:4px;top:4px;width:36px;height:36px;display:grid;place-items:center;color:var(--g600)}
+.ti .ph{width:100px;height:72px;background:var(--g200);border-radius:6px;display:grid;place-items:center;color:var(--g600);margin-top:8px}
+.chips{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--g200);border-radius:20px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600;background:#fff}
+.chips button.on{background:var(--g900);color:#fff;border-color:var(--g900)}
+.req{border:2px solid var(--g900);border-radius:14px;padding:14px;background:#fff;margin-bottom:16px}
+.req .hd{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;margin-bottom:8px}
+.req p{font-size:14.5px;color:var(--g800);line-height:1.4}
+.req .act{display:flex;gap:8px;margin-top:12px}
+.req .act button{min-height:44px;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}
+.req .act button:first-child{flex:1}
+.h2{font-size:20px;font-weight:700;margin:18px 0 8px}
+.chev{color:var(--g400);margin-left:auto}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--g900);color:#fff;border-radius:20px;padding:10px 16px;font-size:14px;z-index:60;white-space:nowrap;animation:pop .2s}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="nav">
+    <h1>Renter</h1>
+    <p>Tap options, type, or send a voice note.</p>
+    <div id="jumps"></div>
+  </aside>
+
+  <div id="phone"><div id="screen">
+
+    <!-- 1.1 Flyer -->
+    <section id="flyer" class="view">
+      <div class="brand"><span class="bi"><i data-i="home" data-s="16"></i></span>Renter</div>
+      <h2>Your home.<br>Your rights.</h2>
+      <p class="sub">Questions about your rental?<br>Ask Renter on WhatsApp.</p>
+      <div class="sample">
+        <div class="a">My ceiling is leaking. What can I do?</div>
+        <div class="b">You have a right to repairs. I’ll help you, step by step.</div>
+      </div>
+      <button class="qr" id="scan">
+        <svg width="110" height="110" viewBox="0 0 29 29" shape-rendering="crispEdges" id="qrsvg"></svg>
+        <div><b>Scan to chat</b><span>Free<br>Any language<br>Talk or type</span><br><span class="tap">Tap to scan</span></div>
+      </button>
+      <small>Or text “Hi” to (415) 555-0142</small>
+    </section>
+
+    <!-- WhatsApp chat -->
+    <section id="chat" class="view">
+      <div class="status dark"><span>9:41</span><span class="ic"><i data-i="signal"></i><i data-i="wifi"></i><i data-i="batt"></i></span></div>
+      <div class="wa-head">
+        <button class="ib" aria-label="Back" data-toast="Chat list not in demo"><i data-i="chevL" data-s="22"></i></button>
+        <div class="avatar"><i data-i="home" data-s="20"></i></div>
+        <div class="who"><b>Renter</b><span id="sub">Official business account</span></div>
+        <button class="ib" aria-label="Call" data-toast="Calls not in demo"><i data-i="phone"></i></button>
+        <button class="ib" id="menuBtn" aria-label="Menu"><i data-i="dots"></i></button>
+      </div>
+      <div id="chatBody"></div>
+      <div class="comp-wrap">
+        <button id="hint"></button>
+        <div class="composer" id="composer">
+          <div class="field">
+            <button class="ib" aria-label="Emoji"><i data-i="smile"></i></button>
+            <input id="input" placeholder="Message" autocomplete="off">
+            <button class="ib" id="attachBtn" aria-label="Attach"><i data-i="clip"></i></button>
+            <button class="ib" id="camBtn" aria-label="Camera"><i data-i="cam"></i></button>
+          </div>
+          <div class="recbar"><span class="dot"></span><span id="recT">0:00</span><span class="muted">Recording…</span><button class="x" id="recCancel">Cancel</button></div>
+          <button class="send" id="sendBtn" aria-label="Voice"><i data-i="mic" data-s="22"></i></button>
+        </div>
+      </div>
+      <div id="sheet"><div class="pane"><h3>Jump to</h3><div id="jumps2"></div></div></div>
+    </section>
+
+    <!-- Web app -->
+    <section id="web" class="view">
+      <div class="status"><span>9:41</span><span class="ic"><i data-i="signal"></i><i data-i="wifi"></i><i data-i="batt"></i></span></div>
+      <div class="bbar">
+        <button class="ib" id="webX" aria-label="Close"><i data-i="x" data-s="22"></i></button>
+        <div class="u"><b>Renter</b><span><i data-i="lock" data-s="11"></i><span id="url">renter.app/home</span></span></div>
+        <button class="ib" aria-label="More" data-toast="Menu not in demo"><i data-i="dots"></i></button>
+      </div>
+      <div id="page"></div>
+      <div class="dock">
+        <button class="btn-o" data-act="wa"><i data-i="chat" data-s="18"></i>Back to WhatsApp</button>
+        <button class="btn-d" data-act="voice"><i data-i="mic" data-s="18"></i>Ask by voice</button>
+      </div>
+    </section>
+
+    <div class="homebar"></div>
+  </div></div>
+</div>
+
+<script>
+/* ================= Icons ================= */
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  chevL:'<path d="M15 5l-7 7 7 7"/>', chevR:'<path d="M9 5l7 7-7 7"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/>',
+  clip:'<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  send:'<path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor" stroke="none"/>',
+  reply:'<path d="M10 7L5 12l5 5"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+  scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  folder:'<path d="M3 6h6l2 2h10v11H3z"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+  person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chat:'<path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  fwd:'<path d="M14 7l5 5-5 5"/><path d="M19 12h-9a5 5 0 0 0-5 5v1"/>',
+  check2:'<path d="M2 12.5l4 4 8-9M10 15.5l1 1 8-9"/>',
+  signal:'<path d="M4 18v-2M9 18v-5M14 18V9M19 18V5" stroke-width="2.6"/>',
+  wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9 9 0 0 1 12 0M9.5 16a4 4 0 0 1 5 0"/><circle cx="12" cy="19" r=".8" fill="currentColor"/>',
+  batt:'<rect x="2.5" y="7" width="17" height="10" rx="2.5"/><rect x="4.5" y="9" width="11" height="6" rx="1" fill="currentColor"/><path d="M21.5 10.5v3"/>'
+};
+const ic = (n, s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+function hydrate(root=document){ root.querySelectorAll('i[data-i]').forEach(el=>{ el.outerHTML = ic(el.dataset.i, +(el.dataset.s||18)); }); }
+
+/* ================= Helpers ================= */
+const $ = s => document.querySelector(s);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const st = { space:false, min:2, hr:10, busy:false, cur:null, started:false };
+function clock(){ return `${st.hr}:${String(st.min).padStart(2,'0')}`; }
+function tick(){ st.min++; if(st.min>59){st.min=0;st.hr++;} }
+function toast(t){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; $('#screen').appendChild(el); setTimeout(()=>el.remove(),1800); }
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id===id)); stopSpeak(); }
+
+/* ================= Speech (voice notes / listen) ================= */
+let speaking = null;
+function stopSpeak(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(speaking){ speaking.done(); speaking=null; }
+}
+function speak(text, el, onProgress){
+  const same = speaking && speaking.el===el;
+  stopSpeak(); if(same) return;
+  const dur = Math.max(2500, text.split(/\s+/).length * 380);
+  const t0 = Date.now();
+  el.classList.add('playing'); setPlayIcon(el, true);
+  const iv = setInterval(()=>{ const p=Math.min(1,(Date.now()-t0)/dur); onProgress&&onProgress(p); }, 80);
+  const me = { el, done(){ clearInterval(iv); el.classList.remove('playing'); setPlayIcon(el,false); onProgress&&onProgress(0); } };
+  speaking = me;
+  const finish = ()=>{ if(speaking===me){ me.done(); speaking=null; } };
+  if(window.speechSynthesis){
+    const u = new SpeechSynthesisUtterance(text.replace(/[•]/g,'').replace(/—/g,','));
+    u.rate = 1; u.lang='en-US'; u.onend = finish; u.onerror = finish;
+    speechSynthesis.speak(u);
+    setTimeout(finish, dur*2.5);
+  } else setTimeout(finish, dur);
+}
+function setPlayIcon(el,on){ const b = el.querySelector('.pp, .pb'); if(b) b.innerHTML = ic(on?'pause':'play', b.classList.contains('pp')?24:14); }
+
+/* ================= Chat rendering ================= */
+const body = () => $('#chatBody');
+function scroll(){ const b=body(); requestAnimationFrame(()=> b.scrollTo({top:b.scrollHeight, behavior:'smooth'})); }
+function append(html, cls){ const d=document.createElement('div'); d.className=cls; d.innerHTML=html; body().appendChild(d); hydrate(d); scroll(); return d; }
+const metaIn = () => `<span class="meta">${clock()}</span>`;
+const metaOut = () => `<span class="meta">${clock()} <span class="tk">${ic('check2',16)}</span></span>`;
+
+function wave(n=34){ let s=''; for(let i=0;i<n;i++){ const h = 6 + Math.round(Math.abs(Math.sin(i*1.7)+Math.sin(i*.6))*9); s+=`<i style="height:${h}px"></i>`; } return s; }
+function fmt(sec){ return `${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,'0')}`; }
+function voiceNote(label, text, out=false, len){
+  const secs = len || Math.max(3, Math.round(text.split(/\s+/).length*0.4));
+  const html = `<div class="vn">${label?`<span class="lab">${ic('speaker',14)}${esc(label)}</span>`:''}
+    <div class="row"><button class="pp" aria-label="Play">${ic('play',24)}</button><div class="wave">${wave()}</div>${out?`<span class="mic">${ic('mic',14)}</span>`:''}</div>
+    <div class="foot"><span>${fmt(secs)}</span><span>${clock()}${out?' <span style="color:var(--wa-tick)">✓✓</span>':''}</span></div></div>`;
+  const el = append(html, 'msg wide ' + (out?'out':'in'));
+  const bars = [...el.querySelectorAll('.wave i')];
+  el.querySelector('.pp').onclick = () => speak(text, el, p => bars.forEach((b,i)=>b.classList.toggle('on', p>0 && i/bars.length<=p)));
+  return el;
+}
+
+function botMsg(m){
+  switch(m.t){
+    case 'text': return append(esc(m.text)+metaIn(), 'msg in');
+    case 'lease': case 'rights': {
+      const k = m.t==='lease' ? `${ic('doc',13)}From your lease` : `${ic('scale',13)}Your rights · California law`;
+      return append(`<div class="info ${m.t}"><div class="kick">${k}</div>${esc(m.text)}</div><div class="card-src">${ic('link',13)}${esc(m.src)}</div>${metaIn()}`, 'msg in wide');
+    }
+    case 'link': {
+      const el = append(`${esc(m.text)}${metaIn()}<button class="linkbtn">${ic('ext',16)}${esc(m.label)}</button>`, 'msg in');
+      el.querySelector('.linkbtn').onclick = () => openWeb(m.page); return el;
+    }
+    case 'progress': {
+      const el = append(`<div>Got it! Reading your lease…</div><div class="prog"><i></i></div><div class="prog-s">Reading · 0 of 8 pages</div>${metaIn()}`, 'msg in wide');
+      return el;
+    }
+    case 'story': {
+      const el = append(`<button class="story"><div class="who2"><span class="pic">${ic('person',16)}</span><div><div class="n">Anonymous renter</div><div class="d">Mission District · 2025</div></div></div>
+        <div class="stt">Kitchen ceiling leak — fixed in two weeks</div><div class="au">${ic('head',14)}2:10 · Told in Spanish</div></button>${metaIn()}`, 'msg in wide');
+      el.querySelector('.story').onclick = () => !st.busy && pickByNext('story'); return el;
+    }
+    case 'voice': return voiceNote(m.label, m.text, false, m.len);
+  }
+}
+async function runProgress(el){
+  await wait(60); el.querySelector('.prog i').style.width='100%';
+  const s = el.querySelector('.prog-s');
+  for(let p=1;p<=8;p++){ await wait(270); s.textContent = `Reading · ${p} of 8 pages`; }
+  s.textContent = 'Done · 8 of 8 pages';
+}
+
+function userText(t){ return append(esc(t)+metaOut(), 'msg out'); }
+function userDoc(){ return append(`<div class="doc">${ic('doc',28)}<div><div class="t">Lease_Mission_St.pdf</div><div class="s">8 pages · PDF · 2.1 MB</div></div></div>${metaOut()}`, 'msg out'); }
+function userPhoto(cap){ return append(`<div class="photo">${ic('image',36)}</div>${esc(cap)}${metaOut()}`, 'msg out'); }
+function userFwd(t){ return append(`<div class="fwd">${ic('fwd',13)}Forwarded</div>${esc(t)}${metaOut()}`, 'msg out'); }
+function userVoice(transcript, secs){ const el = voiceNote('', transcript, true, secs); el.insertAdjacentHTML('beforeend', `<div class="heard">“${esc(transcript)}”</div>`); scroll(); return el; }
+
+/* ================= Script ================= */
+const T = text => ({t:'text', text});
+const LISTEN = 'Listen: message + your options';
+const MENU = [['Get help with a problem','problem'],['Understand my lease','lease_explain'],['Connect with community','comm']];
+
+const S = {
+  hello: { bot:[T('Hi! I’m Renter. I help renters understand their rights and solve home problems — free and private.'), T('Which language do you prefer?')],
+    opts:[['English','start'],['Español','lang_es'],['Other language','lang_other']],
+    listen:'Listen · English · Español · Tiếng Việt · 中文', say:'For English, say English. Para español, diga español.' },
+  lang_es: { bot:[T('¡Perfecto! (Demo: continuing in English.)')], listen:false, then:'start' },
+  lang_other: { bot:[T('Tell me your language — by voice or text.')], expect:{type:'any', next:'start', hint:'Type or say it'} },
+
+  start: { bot:[T('Great! I can help you:\n• Explain your lease\n• Solve a problem at home\n• Learn from other renters\n\nI also send voice notes. Say “text only” to turn them off.'), T('How can I help you with your home?')],
+    opts:[['Upload my lease', ()=> st.space ? 'upload' : (st.goal='upload','space')],
+          ['Get help with a problem', ()=> st.space ? 'problem' : (st.goal='problem','space')],
+          ['Connect with community','comm']] },
+
+  space: { bot:[T('I can create a private space for you where I’ll organize your rental information, documents, and housing problems. You can access it whenever you need it.\n\nOnly you can see it. I’ll never share anything without asking you first.'), T('Shall I create it?')],
+    opts:[['Create my private space', ()=>{ st.space=true; return st.goal==='problem'?'space_ok_problem':'upload'; }],
+          ['Continue without saving', ()=> st.goal==='problem'?'nosave_problem':'nosave_lease'],
+          ['Learn about privacy','privacy']] },
+  privacy: { bot:[T('Only you can see your space. It’s linked to this WhatsApp number — no password, no app.\n\nTo delete everything, just say “delete my data”.'), T('Shall I create it?')], opts:()=>S.space.opts },
+  nosave_lease: { bot:[T('Okay — nothing is saved. Send me your lease and I’ll explain it right here.')], listen:false, expect:{type:'doc', next:'reading', hint:'Send lease PDF'} },
+  nosave_problem: { bot:[T('Okay — nothing is saved. I’ll offer again only when saving would help.')], listen:false, then:'problem' },
+  space_ok_problem: { bot:[T('Done — your private space is ready.')], listen:false, then:'problem' },
+
+  /* ---- Workflow 2 ---- */
+  upload: { bot:[T('Done — your private space is ready.\n\nNow send me your rental agreement. You can send a PDF with 📎, or take a photo of each page with the camera.'), T('No written lease? That’s okay — I can still help.')],
+    opts:[['I don’t have a written lease','nolease']], expect:{type:'doc', next:'reading', hint:'Send lease PDF'} },
+  nolease: { bot:[T('No problem. I’ll ask a few questions, one at a time.'), T('When did you move in?')], opts:[['In the last month','moved'],['Over a year ago','renewed']] },
+  reading: { bot:[{t:'progress'}, T('Your lease was signed two weeks ago, on November 16. Did you recently move into your home?')],
+    opts:[['Yes, I just moved in','moved'],['No, I renewed my lease','renewed'],['Something else','something']] },
+  something: { bot:[T('Tell me in your own words — for example, “I’m moving out”.')], expect:{type:'any', next:'renewed', hint:'Type or say it'} },
+  moved: { bot:[T('Welcome to your new home! Here’s what helps most in the first few weeks.'), T('What would you like to do first?')],
+    opts:[['Understand my lease','lease_explain'],['Know my rights','rights_deposit'],['Document existing damage','damage']] },
+  renewed: { bot:[T('Thanks! Since you’ve lived there a while, here’s how I can help.'), T('What would you like to do?')],
+    opts:[['Get help with a problem','problem'],['Understand my rights','rights_deposit'],['Ask about my lease','lease_explain']] },
+  rights_deposit: { bot:[{t:'rights', text:'After you move out, your landlord must return your $1,850 deposit — or send a list of deductions — within 21 days.', src:'California Civil Code §1950.5'}, T('What else would you like to know?')],
+    opts:[['Understand my lease','lease_explain'],['Get help with a problem','problem']], listenLabel:'Listen to this explanation' },
+  lease_explain: { bot:[
+      {t:'lease', text:'Your rent is $1,850 per month, due on the 1st of each month.', src:'Your lease · page 2, section 3'},
+      {t:'rights', text:'After you move out, your landlord must return your $1,850 deposit — or send a list of deductions — within 21 days.', src:'California Civil Code §1950.5'}],
+    listenLabel:'Listen to this explanation', then:'organized', thenDelay:900 },
+  organized: { bot:[T('I’ve organized the important information from your lease in your private space: rent, dates, deposit, and who fixes what.'),
+      {t:'link', text:'Your lease summary is ready.', label:'View my lease', page:'lease'},
+      T('Next: photos of any existing damage can protect your deposit later. Want to do that now?')],
+    opts:[['Document existing damage','damage'],['Not now','menu']] },
+  damage: { bot:[T('Send a photo of each damaged spot. I’ll save each one with today’s date.')], expect:{type:'photo', next:'damage_saved', hint:'Take photo', caption:'Scratch on kitchen floor'} },
+  damage_saved: { bot:[T('Got it — photo saved with today’s date. Send more anytime.')], listen:false, then:'menu' },
+
+  /* ---- Workflow 3 ---- */
+  problem: { bot:[T('Tell me what’s happening in your home.')], listenLabel:'Listen to this message',
+    expect:{type:'voice', next:'heard', hint:'Record voice note', transcript:'My ceiling has been leaking for two weeks, and my landlord hasn’t fixed it.', secs:9} },
+  heard: { bot:[T('I heard: your ceiling has leaked for two weeks and your landlord hasn’t fixed it. Should I save this as a case?')],
+    opts:[['Yes, save it', ()=> st.space ? 'photo_ask' : (st.space=true, 'photo_ask')],['Fix what you heard','fix'],['Don’t save','nosave_case']] },
+  fix: { bot:[T('What should I change?')], expect:{type:'any', next:'heard', hint:'Type or say it'} },
+  nosave_case: { bot:[T('Okay — nothing is saved. You can still ask me anything about it.')], listen:false, then:'options' },
+  photo_ask: { bot:[T('Saved. Now please send a photo of the leak — the ceiling and anything that got wet.')], listenLabel:'Listen to this message',
+    expect:{type:'photo', next:'photo_saved', hint:'Take photo', caption:'Bedroom ceiling, this morning'} },
+  photo_saved: { bot:[T('Got it — photo saved with today’s date.')], listen:false, then:'told' },
+  told: { bot:[T('Have you already told your landlord about the problem?')],
+    opts:[['Yes, in writing','told_writing'],['Yes, in person or by phone','told_phone'],['Not yet','told_not']] },
+  told_writing: { bot:[T('Please forward me their message. You can add a voice note about anything else.')], listen:false,
+    expect:{type:'forward', next:'options', hint:'Forward Mark’s text', text:'Hi Ana, got your text. I’ll send someone to look at the ceiling next week. – Mark', then:{transcript:'I also called him on the 20th. He said he was busy.', secs:8}} },
+  told_phone: { bot:[T('Tell me when and what they said.')], listen:false,
+    expect:{type:'voice', next:'told_phone_ok', hint:'Record voice note', transcript:'I called Mark on November 20th. He said he was busy and would get back to me.', secs:8} },
+  told_phone_ok: { bot:[T('Noted: Nov 20 — phone call with Mark. He said he was busy and would get back to you. Is that right?')], opts:[['Yes','options'],['Fix it','told_phone']] },
+  told_not: { bot:[T('Writing it down matters: a dated message is proof you asked. I can help you write one.')], listen:false, then:'options' },
+  options: { bot:[T('Your case is ready: 2 weeks, 1 photo, 2 contacts with your landlord.'),
+      {t:'rights', text:'Your landlord must keep your home livable — that includes a ceiling that doesn’t leak — and repair it in a reasonable time.', src:'California Civil Code §1941.1'},
+      T('What would you like to do next?')],
+    opts:[['Understand my rights','rights_more'],['Help contact my landlord','draft'],['View my case','view_case']] },
+  rights_more: { bot:[{t:'rights', text:'If a repair isn’t made in a reasonable time — usually 30 days — you can ask the city for a free housing inspection.', src:'San Francisco Housing Code · sf.gov'},
+      T('This is information, not legal advice. Want free help from a local tenant organization?')],
+    opts:[['Yes, connect me','legal'],['Help contact my landlord','draft'],['View my case','view_case']], listenLabel:'Listen to this explanation' },
+  legal: { bot:[{t:'link', text:'Free tenant counseling — in many languages.', label:'Open resource', page:'community'}]
+    , listen:false, then:'menu' },
+  draft: { bot:[T('Here’s a draft you can send yourself:'),
+      T('Hi Mark, the bedroom ceiling has been leaking since Nov 16. On Nov 22 you said someone would come “next week.” Please repair it by Dec 9. Thank you, Ana.'),
+      T('Copy it and send it to Mark. I never contact your landlord.')],
+    opts:[['Done, I sent it','sent'],['Change something','fix_draft']] },
+  fix_draft: { bot:[T('What should I change?')], expect:{type:'any', next:'draft', hint:'Type or say it'} },
+  sent: { bot:[T('Great — I added it to your case timeline.')], listen:false, then:'view_case_msg' },
+  view_case: { bot:[], listen:false, then:'view_case_msg' },
+  view_case_msg: { bot:[T('Your case is saved as a timeline: when it started, your photo, messages with your landlord, status, and next steps.\n\nYou can fix anything that’s wrong or add more evidence anytime.'),
+      {t:'link', text:'Water leak — bedroom ceiling\nStatus: waiting for repair', label:'View my case', page:'case'},
+      T('Other renters have dealt with leaks — want to hear how?')],
+    opts:[['Yes, show me','perm'],['Not now','menu']], listenLabel:'Listen to this message' },
+  add_evidence: { bot:[T('Send a photo or forward a message. I’ll add it to your case.')], listen:false, expect:{type:'photo', next:'evidence_ok', hint:'Take photo', caption:'Ceiling, today'} },
+  evidence_ok: { bot:[{t:'link', text:'Added to your case.', label:'View my case', page:'case'}], listen:false, then:'menu' },
+
+  /* ---- Workflow 4 ---- */
+  comm: { bot:[T('Other renters share what happened to them and what helped. Every story is anonymous.'), T('What would you like to learn from other renters?')],
+    opts:[['Problems like mine','perm'],['Renters in my area','perm'],['Renters with my landlord','perm']] },
+  perm: { bot:[T('To find stories like yours, I would use:\n• Your problem: water leak\n• Your area: Mission District\n\nOther renters will never see your name, phone number or address.'), T('Is it okay to use this?')],
+    opts:[['Yes, use it','stories'],['Only the problem','stories_any'],['No, thanks','stories_general']] },
+  stories: { bot:[T('Other renters in your area have had similar problems with water leaks — 12 so far. Here’s one:'), {t:'story'}, T('What would you like to do?')],
+    opts:[['Hear their experiences','story'],['Explore community','explore']] },
+  stories_any: { bot:[T('Renters across the city have had water leaks — 48 so far. Here’s one:'), {t:'story'}, T('What would you like to do?')], opts:()=>S.stories.opts },
+  stories_general: { bot:[T('Okay — I won’t use anything about you. Here are general stories and resources:'), {t:'story'}, T('What would you like to do?')], opts:()=>S.stories.opts },
+  story: { bot:[{t:'voice', label:'Their story · translated to English', len:130, text:'I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'},
+      T('“I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.”\nTranslated from Spanish · Hear original'),
+      {t:'link', text:'What helped them:', label:'Resource: city housing inspectors', page:'community'},
+      T('Want to talk with this renter?')],
+    opts:[['Ask to connect','connect'],['Not now','menu']] },
+  explore: { bot:[{t:'link', text:'More stories, translated audio and resources near you.', label:'Explore community', page:'community'}], listen:false, then:'menu' },
+  connect: { bot:[T('I’ve asked them. If they agree, I’ll share both first names and WhatsApp numbers. Nothing is shared until then.')], listen:false, then:'menu' },
+
+  menu: { bot:[T('What else can I help with?'), {t:'link', text:'Everything is saved in your space.', label:'Open my home', page:'home'}], opts:MENU, listen:false },
+};
+
+/* ================= Engine ================= */
+function disableOpts(){ body().querySelectorAll('.opts:not(.done)').forEach(o=>o.classList.add('done')); }
+function clearHint(){ $('#hint').classList.remove('on'); document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse')); }
+function setTyping(on){ $('#sub').textContent = on ? 'typing…' : 'Official business account'; }
+
+async function go(id){
+  const s = S[id]; if(!s) return;
+  st.busy = true; st.cur = null; st.curId = id; clearHint(); disableOpts();
+  setTyping(true);
+  const spoken = [];
+  for(const m of s.bot){
+    await wait(m.t==='progress' ? 350 : 650);
+    const el = botMsg(m);
+    if(m.text) spoken.push(m.text);
+    if(m.t==='progress') await runProgress(el);
+  }
+  const opts = typeof s.opts==='function' ? s.opts() : s.opts;
+  if(opts){
+    await wait(250);
+    const box = append(opts.map((o,i)=>`<button class="opt" data-i="${i}">${ic('reply',16)}${i+1} · ${esc(o[0])}</button>`).join(''), 'opts');
+    box.querySelectorAll('.opt').forEach(b=> b.onclick = () => choose(opts[+b.dataset.i], b));
+  }
+  if(s.listen!==false && s.bot.length){
+    await wait(350);
+    const optTxt = opts ? ' ' + (s.say || (opts.map((o,i)=>`${i+1}: ${o[0]}.`).join(' ') + ' Or just tell me.')) : '';
+    voiceNote(s.listenLabel || (typeof s.listen==='string' ? s.listen : opts ? LISTEN : 'Listen to this message'), spoken.join(' ') + optTxt);
+  }
+  setTyping(false); tick();
+  st.cur = {...s, opts}; st.busy = !!s.then;
+  if(s.expect) showHint(s.expect);
+  if(s.then){ await wait(s.thenDelay||500); go(s.then); }
+}
+
+function resolve(next){ return typeof next==='function' ? next() : next; }
+function choose(opt, btn){
+  if(st.busy) return;
+  if(btn){ btn.classList.add('picked'); }
+  disableOpts(); clearHint();
+  userText(opt[0]);
+  go(resolve(opt[1]));
+}
+function pickByNext(next){ const o = st.cur?.opts?.find(o=>resolve(o[1])===next); if(o) choose(o); }
+
+function showHint(ex){
+  const h = $('#hint'); const icon = {doc:'clip', photo:'cam', voice:'mic', forward:'fwd', any:'chat'}[ex.type];
+  h.innerHTML = ic(icon,18) + esc(ex.hint); h.classList.add('on');
+  ({doc:'#attachBtn', photo:'#camBtn', voice:'#sendBtn'})[ex.type] && $(({doc:'#attachBtn', photo:'#camBtn', voice:'#sendBtn'})[ex.type]).classList.add('pulse');
+  h.onclick = () => ex.type==='any' ? input.focus() : fulfil(ex.type);
+}
+async function fulfil(type, payload){
+  const ex = st.cur?.expect; if(!ex || st.busy) return false;
+  if(ex.type!=='any' && ex.type!==type && !(type==='voice' && ex.type==='any')) return false;
+  clearHint(); disableOpts(); st.busy = true;
+  if(type==='doc') userDoc();
+  else if(type==='photo') userPhoto(ex.caption||'');
+  else if(type==='forward'){ userFwd(ex.text); if(ex.then){ await wait(700); tick(); userVoice(ex.then.transcript, ex.then.secs); } }
+  else if(type==='voice') userVoice(payload || ex.transcript || 'English', ex.secs);
+  else if(type==='text') userText(payload);
+  st.busy = false;
+  go(ex.next); return true;
+}
+
+/* ================= Composer ================= */
+const input = $('#input'), sendBtn = $('#sendBtn');
+function syncSend(){ sendBtn.innerHTML = ic(input.value.trim() ? 'send' : 'mic', 22); }
+input.addEventListener('input', syncSend);
+input.addEventListener('keydown', e=>{ if(e.key==='Enter') sendText(); });
+
+function sendText(){
+  const t = input.value.trim(); if(!t || st.busy) return;
+  input.value=''; syncSend();
+  if(!st.started){ st.started=true; userText(t); go('hello'); return; }
+  handleFree(t, 'text');
+}
+function handleFree(t, kind){
+  const s = st.cur; if(!s) return;
+  const opts = s.opts || [];
+  const n = parseInt(t,10);
+  let o = (n>=1 && n<=opts.length) ? opts[n-1] : opts.find(o=> o[0].toLowerCase().includes(t.toLowerCase()) || (()=>{ const w=o[0].toLowerCase().split(/[ ,]/)[0]; return w.length>2 && t.toLowerCase().split(/\W+/).includes(w); })());
+  if(/text only/i.test(t)){ kind==='text'&&userText(t); botMsg(T('Okay — text only from now on. Say “voice on” anytime.')); return; }
+  if(o){ disableOpts(); kind==='text' ? userText(t) : userVoice(t); go(resolve(o[1])); return; }
+  if(s.expect && (s.expect.type==='any' || (kind==='voice' && s.expect.type==='voice'))){ fulfil(kind, t); return; }
+  kind==='text' ? userText(t) : userVoice(t);
+  botMsg(T(opts.length ? `Tap an option, or say ${opts.map((_,i)=>i+1).join(', ')}.` : 'Tap the hint above the message box.'));
+}
+
+/* voice recording */
+let rec = null;
+function startRec(){
+  if(st.busy) return;
+  const c = $('#composer'); c.classList.add('recording'); sendBtn.classList.add('rec'); sendBtn.innerHTML = ic('send',22); clearHint();
+  let s=0; $('#recT').textContent='0:00';
+  rec = setInterval(()=>{ s++; $('#recT').textContent = fmt(s); }, 1000);
+}
+function endRec(send){
+  clearInterval(rec); rec=null; $('#composer').classList.remove('recording'); sendBtn.classList.remove('rec'); syncSend();
+  if(!send){ if(st.cur?.expect) showHint(st.cur.expect); return; }
+  if(!st.started){ st.started=true; userVoice('Hi Renter! I need help with my home.', 3); go('hello'); return; }
+  const s = st.cur; if(!s) return;
+  if(s.expect && (s.expect.type==='voice' || s.expect.type==='any')){ fulfil('voice', s.expect.transcript || (s.opts?.[0]?.[0]) || 'English'); return; }
+  if(s.opts?.length){ handleFree(s.opts[0][0], 'voice'); return; }
+  userVoice('Hello?'); botMsg(T('I’m here. Tap the hint above the message box.'));
+}
+sendBtn.onclick = () => { if(rec) return endRec(true); if(input.value.trim()) return sendText(); startRec(); };
+$('#recCancel').onclick = () => endRec(false);
+$('#attachBtn').onclick = () => { if(!fulfil('doc') ) { if(st.cur?.expect?.type==='forward') fulfil('forward'); else toast('Nothing to attach here'); } };
+$('#camBtn').onclick = () => { if(!fulfil('photo')) toast('No photo needed now'); };
+
+/* ================= Web app ================= */
+const PAGES = {
+  home: { url:'renter.app/home', html:()=>`
+    <div class="h1">Hi, Ana</div>
+    <p class="lead">You moved in 2 weeks ago. Rent is due Dec 1. One problem needs attention.</p>
+    <button class="listen" data-say="Hi Ana. You moved in 2 weeks ago. Rent is due December 1st. One problem needs attention: a water leak in the bedroom ceiling. Next step: send a written repair request."><span class="pb">${ic('play',14)}</span>Listen to summary</button>
+    <div class="attn"><span class="tag">Needs attention</span><h3>Water leak — bedroom ceiling</h3>
+      <p class="muted">Leaking for 2 weeks · waiting for repair</p>
+      <p style="font-size:15px;font-weight:600;margin-top:10px">Next step: send a written repair request.</p>
+      <button class="go btn-d" data-go="case">View case</button></div>
+    <div class="tiles">
+      <button class="tile" data-go="lease"><span class="ico">${ic('doc',18)}</span><b>My lease</b><span>$1,850 · due Dec 1</span></button>
+      <button class="tile" data-go="lease" data-anchor="law"><span class="ico">${ic('scale',18)}</span><b>My rights</b><span>3 saved for you</span></button>
+      <button class="tile" data-go="case"><span class="ico">${ic('folder',18)}</span><b>My housing records</b><span>1 open case</span></button>
+      <button class="tile" data-go="community"><span class="ico">${ic('people',18)}</span><b>Community</b><span>12 stories near you</span></button>
+    </div>` },
+  lease: { url:'renter.app/lease', html:()=>`
+    <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    <div class="h1">My lease</div>
+    <p class="muted">2150 Mission St, Apt 3 · signed Nov 16, 2026</p>
+    <button class="listen" data-say="Your lease. Rent is 1,850 dollars a month, due on the 1st. The lease runs from November 16, 2026 to November 15, 2027. Your security deposit is 1,850 dollars. You pay rent on time, keep it clean and report repairs in writing. Your landlord handles repairs, heat, water and building safety."><span class="pb">${ic('play',14)}</span>Listen to your lease</button>
+    <div class="sec">From your lease</div>
+    <div class="rows">
+      ${[['Monthly rent','$1,850','Lease · page 2'],['Payment due','1st of each month','Lease · page 2'],['Lease dates','Nov 16, 2026 – Nov 15, 2027','Lease · page 1'],['Security deposit','$1,850','Lease · page 3'],['Your responsibilities','Pay rent on time, keep it clean, report repairs in writing','Lease · page 4'],['Landlord’s responsibilities','Repairs, heat, water and building safety','Lease · page 5']]
+        .map(r=>`<div class="irow" data-say="${r[0]}: ${r[1]}"><div class="tx"><div class="l">${r[0]}</div><div class="v">${r[1]}</div><div class="s">${r[2]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
+    </div>
+    <div class="sec" id="law">What the law says</div>
+    <div class="rows">
+      <div class="irow" data-say="Your deposit must be returned within 21 days of moving out."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">Deposit returned in 21 days</div><div class="s">CA Civil Code §1950.5</div></div><span class="pb o">${ic('play',14)}</span></div>
+      <div class="irow" data-say="Your landlord must keep your home livable and make repairs in a reasonable time."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">Repairs in a reasonable time</div><div class="s">CA Civil Code §1941.1</div></div><span class="pb o">${ic('play',14)}</span></div>
+      <div class="irow" data-say="Your landlord must give 24 hours written notice before entering."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">24 hours’ notice to enter</div><div class="s">CA Civil Code §1954</div></div><span class="pb o">${ic('play',14)}</span></div>
+    </div>
+    <div class="box" style="display:flex;align-items:center;gap:12px"><span class="ico" style="width:40px;height:40px;border-radius:8px;background:var(--g100);display:grid;place-items:center">${ic('doc',20)}</span>
+      <div style="flex:1"><b style="font-size:15px">Original lease</b><div class="muted" style="font-size:13px">Lease_Mission_St.pdf · 8 pages</div></div>
+      <button class="pill" data-toast="Opens PDF">Open</button></div>` },
+  case: { url:'renter.app/cases/water-leak', html:()=>`
+    <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    <span class="tag">Waiting for repair</span>
+    <div class="h1" style="margin-top:8px">Water leak — bedroom ceiling</div>
+    <button class="listen" data-say="Water leak in the bedroom ceiling. Leaking since November 16. On November 22 your landlord said he would send someone next week. No repair yet. Suggested next steps: send a written repair request. If it isn't fixed, ask the city for a housing inspection."><span class="pb">${ic('play',14)}</span>Listen to case summary</button>
+    <div class="ai"><div class="top"><span class="tag o">AI summary</span><button class="edit" data-edit>${ic('pen',13)}Correct</button></div>
+      <p class="lead" style="font-size:15.5px">Leaking since Nov 16. On Nov 22 your landlord said he would send someone “next week.” No repair yet.</p></div>
+    <div class="box"><h4>Suggested next steps</h4><ol><li>Send a written repair request. Renter can draft it for you.</li><li>If it isn’t fixed, ask the city for a housing inspection.</li></ol>
+      <button class="go btn-d" style="width:100%;min-height:48px;border-radius:24px;font-weight:600;margin-top:6px" data-act="draft">Draft request in WhatsApp</button></div>
+    <div class="tlhead"><h3>Timeline</h3><button class="pill" data-act="evidence">${ic('plus',16)}Add evidence</button></div>
+    <div class="legend"><span><i class="dotf"></i>Original — unchanged</span><span><i class="doth"></i>AI summary — tap ✎ to correct</span></div>
+    <div class="tl">
+      <div class="ti ai2"><i class="doth"></i><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 16</div><div class="t">Problem started</div><div class="b">The bedroom ceiling started leaking.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div>
+      <div class="ti ai2"><i class="doth"></i><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 20</div><div class="t">Phone call with landlord</div><div class="b">You called Mark. He said he was busy and would get back to you.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div>
+      <div class="ti"><i class="dotf"></i><div class="d">Nov 22</div><div class="t">Message from landlord</div><div class="b">“Hi Ana, got your text. I’ll send someone to look at the ceiling next week. – Mark”</div><div class="f"><span class="tag">Original</span>Forwarded in WhatsApp</div></div>
+      <div class="ti"><i class="dotf"></i><div class="d">Nov 30</div><div class="t">Photo of the leak</div><div class="b">Bedroom ceiling, this morning</div><div class="ph">${ic('image',22)}</div><div class="f"><span class="tag">Original</span>Sent in WhatsApp</div></div>
+    </div>` },
+  community: { url:'renter.app/community', html:()=>`
+    <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    <div class="h1">Community</div>
+    <p class="muted">Stories from renters near you · Mission District</p>
+    <div class="chips"><button class="on" data-chip>Water leaks</button><button data-chip>My area</button><button data-chip>My landlord</button></div>
+    <div class="req" id="req"><div class="hd"><span class="pic" style="width:30px;height:30px;border-radius:50%;background:var(--g100);display:grid;place-items:center">${ic('person',15)}</span>Connection request</div>
+      <p>The renter from “Kitchen ceiling leak” agreed to talk. Share your first name and WhatsApp number with them?</p>
+      <div class="act"><button class="btn-d" data-act="share">Share and connect</button><button class="btn-o" data-act="decline">Not now</button></div></div>
+    <div class="h2">Stories</div>
+    <div class="rows">
+      ${[['Kitchen ceiling leak — fixed in two weeks','2:10 · Translated from Spanish','I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'],
+         ['Mold after a leak: what I documented','1:45 · In English','I took a photo every week and kept every text. That record got the mold cleaned.'],
+         ['How I got a city inspection','3:02 · Translated from Cantonese','I called 311 and asked for a housing inspection. The inspector came in ten days.']]
+        .map(r=>`<div class="irow" data-say="${r[2]}"><span class="pb">${ic('play',14)}</span><div class="tx"><div class="v" style="font-size:15px">${r[0]}</div><div class="s">${r[1]}</div></div><span class="chev">${ic('chevR',18)}</span></div>`).join('')}
+    </div>
+    <div class="h2">Resources</div>
+    <div class="rows">
+      <button class="irow" data-toast="Opens sf.gov"><span>${ic('link',18)}</span><div class="tx"><div class="v" style="font-size:15px">Housing Inspection Services</div><div class="s">City of San Francisco · request an inspection</div></div><span class="chev">${ic('chevR',18)}</span></button>
+      <button class="irow" data-toast="Opens resource"><span>${ic('link',18)}</span><div class="tx"><div class="v" style="font-size:15px">Free tenant counseling</div><div class="s">Local tenant organization · in many languages</div></div><span class="chev">${ic('chevR',18)}</span></button>
+    </div>` }
+};
+function openWeb(name, anchor){
+  const p = PAGES[name]; if(!p) return;
+  $('#url').textContent = p.url; $('#page').innerHTML = p.html(); $('#page').scrollTop = 0;
+  show('web');
+  if(anchor) setTimeout(()=>{ const a = document.getElementById(anchor); a && a.scrollIntoView({behavior:'smooth'}); }, 50);
+}
+function backToChat(){ show('chat'); scroll(); }
+
+$('#web').addEventListener('click', e=>{
+  const t = e.target.closest('[data-go],[data-act],[data-say],[data-edit],[data-chip],[data-toast]'); if(!t) return;
+  if(t.dataset.go) return openWeb(t.dataset.go, t.dataset.anchor);
+  if(t.dataset.say !== undefined) return speak(t.dataset.say, t);
+  if(t.dataset.toast) return toast(t.dataset.toast);
+  if(t.hasAttribute('data-chip')){ t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b===t)); return; }
+  if(t.hasAttribute('data-edit')){
+    const card = t.closest('.ti,.ai'); const txt = card.querySelector('.b,.lead');
+    const on = txt.getAttribute('contenteditable')==='true';
+    txt.setAttribute('contenteditable', on?'false':'true');
+    if(!on){ txt.focus(); t.innerHTML = t.classList.contains('pen') ? ic('check2',15) : `${ic('check2',13)}Save`; }
+    else { t.innerHTML = t.classList.contains('pen') ? ic('pen',15) : `${ic('pen',13)}Correct`; toast('Saved'); }
+    return;
+  }
+  const a = t.dataset.act;
+  if(a==='wa') backToChat();
+  if(a==='voice'){ backToChat(); setTimeout(startRec, 250); }
+  if(a==='draft'){ backToChat(); st.started=true; if(!st.busy){ disableOpts(); userText('Draft a repair request'); go('draft'); } }
+  if(a==='evidence'){ backToChat(); st.started=true; if(!st.busy){ disableOpts(); userText('Add evidence'); go('add_evidence'); } }
+  if(a==='share'){ $('#req').innerHTML = `<div class="hd">${ic('check2',18)}Shared</div><p>You’ll get their first name and number in WhatsApp.</p>`; }
+  if(a==='decline'){ $('#req').remove(); toast('Nothing shared'); }
+});
+$('#webX').onclick = backToChat;
+
+/* ================= Navigation / jump ================= */
+function resetChat(){
+  stopSpeak(); body().innerHTML=''; st.cur=null; st.busy=false; st.started=false; st.space=false; st.goal=null; st.min=2; st.hr=10;
+  clearHint(); input.value=''; syncSend();
+  append(`${ic('lock',13)}Messages are end-to-end encrypted. No one outside this chat can read them.`, 'notice');
+  append('Today', 'chip-date');
+}
+function startChat(prefill=true){
+  resetChat(); show('chat');
+  if(prefill){ input.value = 'Hi Renter! I need help with my home.'; syncSend(); sendBtn.classList.add('pulse'); }
+}
+function jumpChat(user, step, opts={}){
+  resetChat(); show('chat'); st.started = true; st.space = !!opts.space;
+  if(opts.hour){ st.hr = opts.hour; st.min = opts.min||0; }
+  if(user) userText(user);
+  go(step);
+}
+const JUMPS = [
+  ['1 · Onboarding', [['1.1','Flyer', ()=>{ resetChat(); show('flyer'); }],
+                      ['1.2','Start chat', ()=> startChat()],
+                      ['1.3','Choose a start', ()=> jumpChat('English','start',{min:3})]]],
+  ['2 · Lease', [['2.1','Upload lease', ()=> jumpChat('Create my private space','upload',{space:true, min:4})],
+                 ['2.4','Explain lease', ()=> jumpChat('Understand my lease','lease_explain',{space:true, min:7})]]],
+  ['3 · Problem', [['3.1','Describe it', ()=> jumpChat('Get help with a problem','problem',{space:true, hour:18, min:12})],
+                   ['3.4','Options', ()=> jumpChat(null,'options',{space:true, hour:18, min:18})]]],
+  ['4 · Community', [['4.1','Discover', ()=> jumpChat('Connect with community','comm',{space:true, hour:18, min:24})],
+                     ['4.4','Listen', ()=> jumpChat('Hear their experiences','story',{space:true, hour:18, min:27})]]],
+  ['5 · Web app', [['5.1','My home', ()=> openWeb('home')],['5.2','My lease', ()=> openWeb('lease')],
+                   ['5.3','My case', ()=> openWeb('case')],['5.4','Community', ()=> openWeb('community')]]],
+];
+function renderJumps(target, close){
+  target.innerHTML = JUMPS.map(([g,items],gi)=>`<h2>${g}</h2>`+items.map(([n,l],ii)=>`<button class="jump" data-g="${gi}" data-i="${ii}"><b>${n}</b>${l}</button>`).join('')).join('');
+  target.querySelectorAll('.jump').forEach(b=> b.onclick = ()=>{ close&&close(); JUMPS[b.dataset.g][1][b.dataset.i][2](); });
+}
+renderJumps($('#jumps'));
+renderJumps($('#jumps2'), ()=> $('#sheet').classList.remove('on'));
+$('#jumps2').querySelectorAll('h2').forEach(h=>{ h.style.cssText='font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#616161;margin:12px 10px 4px'; });
+$('#menuBtn').onclick = () => $('#sheet').classList.add('on');
+$('#sheet').onclick = e => { if(e.target.id==='sheet') $('#sheet').classList.remove('on'); };
+document.addEventListener('click', e=>{ const t=e.target.closest('#chat [data-toast]'); if(t) toast(t.dataset.toast); });
+
+/* QR code (decorative) */
+(function(){
+  let s=''; const finder=(x,y)=>{ s+=`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`; };
+  finder(0,0); finder(22,0); finder(0,22);
+  let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  for(let y=0;y<29;y++) for(let x=0;x<29;x++){
+    if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20)) continue;
+    if(rnd()>.55) s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  $('#qrsvg').innerHTML = s;
+})();
+$('#scan').onclick = () => startChat();
+
+hydrate(); resetChat();
+show('flyer');
+</script>
+</body>
+</html>
