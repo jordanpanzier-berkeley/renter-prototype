@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Renter — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --wa-header:#008069; --wa-green:#25D366; --wa-action:#008069; --wa-bg:#EFEAE2;
@@ -53,6 +55,10 @@ svg{display:block;flex:none}
 .wa-head .who{flex:1;min-width:0;line-height:1.2}
 .wa-head .who b{font-size:17px;font-weight:600;display:block}
 .wa-head .who span{font-size:13px;opacity:.85}
+.pin{display:flex;align-items:center;gap:10px;background:#fff;padding:6px 14px;min-height:52px;border-bottom:1px solid #E9EDEF;text-align:left;flex:none;width:100%}
+.pinic{width:30px;height:30px;border-radius:8px;background:#E7F5EF;color:var(--wa-action);display:grid;place-items:center}
+.pt{flex:1;line-height:1.25}.pt b{font-size:15px;display:block}.pt span{font-size:13px;color:var(--ink2)}
+.pino{color:var(--wa-action);font-weight:600;font-size:15px}
 #chatBody{flex:1;overflow-y:auto;background:var(--wa-bg);padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;
   background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
 .notice{align-self:center;background:var(--wa-notice);color:#54656F;font-size:12.5px;padding:6px 10px;border-radius:8px;text-align:center;max-width:300px;display:flex;gap:6px;align-items:center}
@@ -130,82 +136,99 @@ svg{display:block;flex:none}
 #sheet .pane{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 12px 30px;max-height:80%;overflow:auto}
 #sheet h3{font-size:13px;color:var(--g600);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px}
 
-/* ---------- Web app (grayscale) ---------- */
-#web{background:var(--g50)}
+/* ---------- Web app (playful) ---------- */
+/* Palette: white + #c4bf33 #ff3319 #33ff7d #bfffe6, with tints/shades of them */
+#web{
+  --ol:#c4bf33; --olT:#f3f1cf; --olD:#6e6a10;
+  --rd:#ff3319; --rdT:#ffe0da; --rdD:#c4220c;
+  --gr:#33ff7d; --grT:#d4ffe3; --grD:#0f9a43;
+  --mi:#bfffe6; --miD:#4fd8a6;
+  --ink:#16261d;
+  background:#fff;font-family:"Nunito",var(--font);color:var(--ink)}
 #web .status{background:#fff}
-.bbar{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;background:#fff;border-bottom:1px solid var(--g100);flex:none}
+.bbar{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;background:#fff;border-bottom:2px solid var(--mi);flex:none}
 .bbar .ib{width:44px;height:44px;display:grid;place-items:center}
 .bbar .u{flex:1;line-height:1.25}
-.bbar .u b{font-size:16px;font-weight:600;display:block}
-.bbar .u span{font-size:13px;color:var(--g600);display:flex;gap:3px;align-items:center}
-#page{flex:1;overflow-y:auto;padding:14px 16px 20px}
-.dock{display:flex;gap:8px;padding:12px 12px 28px;background:#fff;border-top:1px solid var(--g100);flex:none}
-.dock button{flex:1;min-height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600}
-.btn-o{border:1.5px solid var(--g900)!important;background:#fff}
-.btn-d{background:var(--g900)!important;color:#fff!important}
-.back{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500;min-height:44px;margin:-6px 0 0 -4px}
-.h1{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:2px 0 6px}
-.lead{font-size:16px;color:var(--g800);line-height:1.4}
-.muted{font-size:14px;color:var(--g600)}
-.listen{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--g200);background:#fff;border-radius:24px;padding:5px 16px 5px 5px;min-height:44px;font-size:15px;font-weight:500;margin:12px 0 16px}
-.pb{width:34px;height:34px;border-radius:50%;background:var(--g900);color:#fff;display:grid;place-items:center;flex:none}
-.pb.o{background:#fff;color:var(--g900);border:1.5px solid var(--g900)}
-.playing .pb{background:#000;outline:3px solid var(--g200)}
-.attn{border:2px solid var(--g900);border-radius:14px;padding:14px;background:#fff;margin-bottom:12px}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:3px 6px;border-radius:3px;background:var(--g900);color:#fff;text-transform:uppercase}
-.tag.o{background:#fff;color:var(--g900);border:1px solid var(--g900)}
-.attn h3{font-size:20px;margin:8px 0 4px}
-.attn .go{width:100%;min-height:48px;border-radius:24px;margin-top:12px;font-weight:600;font-size:16px}
+.bbar .u b{font-size:16px;font-weight:800;display:block}
+.bbar .u span{font-size:13px;color:#5b6b62;display:flex;gap:3px;align-items:center}
+#page{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.dock{display:flex;gap:8px;padding:12px 12px 28px;background:#fff;border-top:2px solid var(--mi);flex:none}
+.dock button{flex:1;min-height:50px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15.5px;font-weight:800}
+.btn-o{border:2.5px solid var(--ink)!important;background:#fff}
+.btn-d{background:var(--gr)!important;color:var(--ink)!important;box-shadow:0 3px 0 var(--grD)}
+.btn-d:active{transform:translateY(2px);box-shadow:0 1px 0 var(--grD)}
+.back{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800;min-height:44px;margin:-6px 0 0 -4px}
+.hero{display:block;width:100%;height:auto;margin:2px 0 14px}
+.h1{font-size:30px;font-weight:900;letter-spacing:-.01em;line-height:1.1;margin:2px 0 6px}
+.lead{font-size:16.5px;line-height:1.4}
+.muted{font-size:14px;color:#5b6b62}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--mi);border-radius:26px;padding:5px 18px 5px 5px;min-height:46px;font-size:15.5px;font-weight:800;margin:12px 0 16px}
+.pb{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.pb.o{background:var(--gr);color:var(--ink)}
+.playing .pb{background:var(--rd);color:#fff}
+.attn{border-radius:24px;padding:16px;background:var(--rdT);margin-bottom:14px;display:grid;grid-template-columns:1fr 84px;gap:4px 10px;align-items:start}
+.attn .art{grid-row:1/4;grid-column:2;width:84px}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.05em;padding:4px 9px;border-radius:12px;background:var(--rdD);color:#fff;text-transform:uppercase}
+.tag.ink{background:var(--ink)}
+.tag.o{background:#fff;color:var(--ink);border:1.5px dashed var(--ink)}
+.attn h3{font-size:20px;font-weight:900;margin:6px 0 2px;line-height:1.2}
+.attn .go{grid-column:1/3;width:100%;min-height:50px;border-radius:26px;margin-top:10px;font-weight:800;font-size:16px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:#fff;border:1px solid var(--g100);border-radius:12px;padding:14px;text-align:left;min-height:120px;display:flex;flex-direction:column}
-.tile .ico{width:36px;height:36px;border-radius:8px;background:var(--g100);display:grid;place-items:center;margin-bottom:14px}
-.tile b{font-size:16px}
-.tile span{font-size:13px;color:var(--g600);margin-top:4px}
-.sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g600);margin:4px 0 8px}
-.rows{background:#fff;border:1px solid var(--g100);border-radius:12px;overflow:hidden;margin-bottom:12px}
-.irow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--g100);width:100%;text-align:left}
-.irow:last-child{border-bottom:0}
+.tile{border-radius:22px;padding:14px;text-align:left;min-height:132px;display:flex;flex-direction:column}
+.tile:nth-child(1){background:var(--olT)} .tile:nth-child(2){background:var(--grT)}
+.tile:nth-child(3){background:var(--rdT)} .tile:nth-child(4){background:var(--mi)}
+.tile .pic{margin-bottom:10px}
+.tile b{font-size:17px;font-weight:900;line-height:1.15}
+.tile span{font-size:13.5px;color:#4a5a51;margin-top:3px}
+.pic{width:52px;height:52px;flex:none;display:block}
+.pic svg{width:100%;height:100%}
+.sec{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--olD);margin:6px 0 8px}
+.rows{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.irow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;background:#fff;border:2px solid var(--mi);width:100%;text-align:left}
 .irow .tx{flex:1;min-width:0}
-.irow .l{font-size:13px;color:var(--g600)}
-.irow .v{font-size:17px;font-weight:600;margin:2px 0}
-.irow .s{font-size:12.5px;color:var(--g600)}
-.box{background:#fff;border:1px solid var(--g100);border-radius:12px;padding:14px;margin-bottom:12px}
-.box h4{font-size:16px;margin-bottom:8px}
-.box ol{padding-left:20px;font-size:15px;line-height:1.45;color:var(--g800)}
+.irow .l{font-size:13px;color:#5b6b62;font-weight:700}
+.irow .v{font-size:17px;font-weight:900;margin:1px 0;line-height:1.25}
+.irow .s{font-size:12.5px;color:#5b6b62}
+.box{background:var(--grT);border-radius:22px;padding:16px;margin-bottom:14px}
+.box h4{font-size:17px;font-weight:900;margin-bottom:8px}
+.box ol{padding-left:20px;font-size:15.5px;line-height:1.45}
 .box ol li{margin-bottom:6px}
-.ai{border:1.5px dashed var(--g400);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.ai{border:2px dashed var(--ink);border-radius:20px;padding:12px 14px;margin-bottom:14px;background:#fff}
 .ai .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.edit{font-size:13px;color:var(--g600);display:flex;gap:4px;align-items:center;min-height:32px}
-[contenteditable=true]{outline:2px solid var(--g900);outline-offset:2px;border-radius:4px;background:#fff}
-.tlhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
-.tlhead h3{font-size:20px}
-.pill{border:1.5px solid var(--g900);border-radius:22px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;display:flex;gap:4px;align-items:center;background:#fff}
-.legend{font-size:12px;color:var(--g600);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.edit{font-size:13.5px;font-weight:800;display:flex;gap:4px;align-items:center;min-height:36px}
+[contenteditable=true]{outline:2.5px solid var(--gr);outline-offset:3px;border-radius:6px;background:#fff}
+.tlhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px}
+.tlhead h3{font-size:22px;font-weight:900}
+.pill{border:2.5px solid var(--ink);border-radius:22px;min-height:42px;padding:0 14px;font-size:14.5px;font-weight:800;display:flex;gap:4px;align-items:center;background:#fff}
+.legend{font-size:12.5px;color:#5b6b62;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
 .legend span{display:flex;gap:5px;align-items:center}
-.dotf,.doth{width:9px;height:9px;border-radius:50%;background:var(--g900);display:inline-block;flex:none}
-.doth{background:#fff;border:1.5px solid var(--g600)}
+.dotf,.doth{width:10px;height:10px;border-radius:50%;background:var(--ink);display:inline-block;flex:none}
+.doth{background:#fff;border:2px solid var(--ink)}
 .tl{position:relative;padding-left:22px}
-.tl:before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1.5px;background:var(--g200)}
-.ti{position:relative;margin-bottom:10px;background:#fff;border:1px solid var(--g200);border-radius:10px;padding:10px 12px}
-.ti.ai2{border:1.5px dashed var(--g400)}
-.ti>.dotf,.ti>.doth{position:absolute;left:-22px;top:14px}
-.ti .d{font-size:12.5px;color:var(--g600)}
-.ti .t{font-size:15px;font-weight:600;margin:2px 0}
-.ti .b{font-size:14.5px;color:var(--g800);line-height:1.4}
-.ti .f{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--g600);margin-top:8px}
-.ti .pen{position:absolute;right:4px;top:4px;width:36px;height:36px;display:grid;place-items:center;color:var(--g600)}
-.ti .ph{width:100px;height:72px;background:var(--g200);border-radius:6px;display:grid;place-items:center;color:var(--g600);margin-top:8px}
-.chips{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
-.chips button{border:1.5px solid var(--g200);border-radius:20px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600;background:#fff}
-.chips button.on{background:var(--g900);color:#fff;border-color:var(--g900)}
-.req{border:2px solid var(--g900);border-radius:14px;padding:14px;background:#fff;margin-bottom:16px}
-.req .hd{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;margin-bottom:8px}
-.req p{font-size:14.5px;color:var(--g800);line-height:1.4}
+.tl:before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:2.5px;border-radius:2px;background:var(--mi)}
+.ti{position:relative;margin-bottom:10px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 44px 12px 12px;display:flex;gap:10px}
+.ti.ai2{border:2px dashed #7d8b83}
+.ti .pic{width:44px;height:44px}
+.ti>.dotf,.ti>.doth{position:absolute;left:-22px;top:18px}
+.ti .d{font-size:12.5px;color:#5b6b62;font-weight:700}
+.ti .t{font-size:15.5px;font-weight:900;margin:1px 0 2px}
+.ti .b{font-size:14.5px;line-height:1.4}
+.ti .f{display:flex;gap:8px;align-items:center;font-size:12px;color:#5b6b62;margin-top:8px;flex-wrap:wrap}
+.ti .pen{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center}
+.ti .ph{width:120px;height:80px;border-radius:12px;margin-top:8px;overflow:hidden}
+.chips{display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.chips button{border:2.5px solid var(--ink);border-radius:20px;min-height:40px;padding:0 14px;font-size:14.5px;font-weight:800;background:#fff}
+.chips button.on{background:var(--ol);border-color:var(--ol)}
+.req{border-radius:22px;padding:16px;background:var(--olT);margin-bottom:16px}
+.req .hd{display:flex;gap:10px;align-items:center;font-weight:900;font-size:17px;margin-bottom:8px}
+.req p{font-size:15px;line-height:1.4}
 .req .act{display:flex;gap:8px;margin-top:12px}
-.req .act button{min-height:44px;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}
+.req .act button{min-height:46px;border-radius:24px;padding:0 16px;font-weight:800;font-size:15px}
 .req .act button:first-child{flex:1}
-.h2{font-size:20px;font-weight:700;margin:18px 0 8px}
-.chev{color:var(--g400);margin-left:auto}
+.h2{font-size:22px;font-weight:900;margin:18px 0 10px}
+.chev{color:#7d8b83;margin-left:auto}
+.face{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none}
+.face svg{width:100%;height:100%}
 .toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--g900);color:#fff;border-radius:20px;padding:10px 16px;font-size:14px;z-index:60;white-space:nowrap;animation:pop .2s}
 </style>
 </head>
@@ -230,6 +253,7 @@ svg{display:block;flex:none}
         <button class="ib" aria-label="Call" data-toast="Calls not in demo"><i data-i="phone"></i></button>
         <button class="ib" id="menuBtn" aria-label="Menu"><i data-i="dots"></i></button>
       </div>
+      <button class="pin" id="pinBar"><span class="pinic"><i data-i="pin" data-s="16"></i></span><span class="pt"><b>My space</b><span>renter.app/home</span></span><span class="pino">Open</span></button>
       <div id="chatBody"></div>
       <div class="comp-wrap">
         <button id="hint"></button>
@@ -257,7 +281,7 @@ svg{display:block;flex:none}
       </div>
       <div id="page"></div>
       <div class="dock">
-        <button class="btn-o" data-act="wa"><i data-i="chat" data-s="18"></i>Back to WhatsApp</button>
+        <button class="btn-o" data-act="wa"><i data-i="chat" data-s="18"></i>WhatsApp</button>
         <button class="btn-d" data-act="voice"><i data-i="mic" data-s="18"></i>Ask by voice</button>
       </div>
     </section>
@@ -291,6 +315,7 @@ const ICONS = {
   people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
   person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  pin:'<path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   chat:'<path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/>',
@@ -615,77 +640,205 @@ $('#recCancel').onclick = () => endRec(false);
 $('#attachBtn').onclick = () => { if(!fulfil('doc') ) { if(st.cur?.expect?.type==='forward') fulfil('forward'); else toast('Nothing to attach here'); } };
 $('#camBtn').onclick = () => { if(!fulfil('photo')) toast('No photo needed now'); };
 
+/* ================= Art (flat, rounded, friendly) ================= */
+const C = { w:'#fff', ol:'#c4bf33', olT:'#f3f1cf', olD:'#6e6a10', rd:'#ff3319', rdT:'#ffe0da', rdD:'#c4220c', rdL:'#ff9d8f',
+  gr:'#33ff7d', grT:'#d4ffe3', grD:'#0f9a43', mi:'#bfffe6', miD:'#4fd8a6', ink:'#16261d',
+  sk:'#e1792a', skL:'#eea064', skD:'#b25a17', gray:'#e4f2ec' };
+
+function person(o){
+  const {x=0,y=0,s=1,skin=C.sk,shirt=C.gr,pants=C.ink,hair='short',hc=C.ink,glasses=false,stache=false,arms='down',legs=true,flip=false,blush=true} = o;
+  const sl = (d) => `<path d="${d}" stroke="${shirt}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+  const hand = (cx,cy) => `<circle cx="${cx}" cy="${cy}" r="7.5" fill="${skin}"/>`;
+  let g = `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">`;
+  if(hair==='long') g += `<path d="M-25 -64 q-2 48 6 66 h38 q8 -18 6 -66z" fill="${hc}"/>`;
+  if(legs) g += `<rect x="-21" y="10" width="19" height="42" rx="9" fill="${pants}"/><rect x="2" y="10" width="19" height="42" rx="9" fill="${pants}"/>
+    <ellipse cx="-13" cy="54" rx="13" ry="6.5" fill="${C.ink}"/><ellipse cx="13" cy="54" rx="13" ry="6.5" fill="${C.ink}"/>`;
+  const A = {
+    down:[`M-25 -26 q-12 18 -9 40`,[-34,16],`M25 -26 q12 18 9 40`,[34,16]],
+    up:[`M-25 -26 q-18 -8 -18 -40`,[-43,-68],`M25 -26 q18 -8 18 -40`,[43,-68]],
+    wave:[`M-25 -26 q-12 18 -9 40`,[-34,16],`M25 -26 q18 -8 18 -40`,[43,-68]],
+    hold:[`M-25 -26 q-8 22 8 28`,[-14,2],`M25 -26 q8 22 -8 28`,[14,2]],
+    cheeks:[`M-25 -26 q-14 -4 -16 -26`,[-19,-56],`M25 -26 q14 -4 16 -26`,[19,-56]],
+    phone:[`M-25 -26 q-12 18 -9 40`,[-34,16],`M25 -26 q16 2 14 -30`,[38,-58]],
+  }[arms];
+  g += `<path d="M-29 18 v-32 a29 29 0 0 1 58 0 v32z" fill="${shirt}"/>`;
+  if(arms!=='cheeks') g += sl(A[0]) + sl(A[2]);
+  g += `<circle cx="-22" cy="-60" r="5.5" fill="${skin}"/><circle cx="22" cy="-60" r="5.5" fill="${skin}"/><circle cx="0" cy="-62" r="23" fill="${skin}"/>`;
+  if(hair==='short') g += `<path d="M-23.5 -62 a23.5 23.5 0 0 1 47 0 q-6 -9 -16 -9 q-14 1 -31 9z" fill="${hc}"/>`;
+  if(hair==='long') g += `<path d="M-24 -60 a24 24 0 0 1 48 0 q-10 -12 -24 -12 q-6 0 -10 2 q-8 2 -14 10z" fill="${hc}"/>`;
+  if(hair==='bun') g += `<circle cx="0" cy="-90" r="10" fill="${hc}"/><path d="M-23.5 -62 a23.5 23.5 0 0 1 47 0 q-10 -10 -23.5 -10 q-14 0 -23.5 10z" fill="${hc}"/>`;
+  if(hair==='curly') g += [[-20,-70],[-12,-82],[0,-87],[12,-82],[20,-70],[25,-58],[-25,-58]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="10" fill="${hc}"/>`).join('');
+  if(hair==='bald') g += `<path d="M-23 -56 q-2 -10 6 -14 l2 10z M23 -56 q2 -10 -6 -14 l-2 10z" fill="${hc}"/>`;
+  g += `<ellipse cx="-8.5" cy="-63" rx="5.6" ry="6.6" fill="#fff"/><ellipse cx="8.5" cy="-63" rx="5.6" ry="6.6" fill="#fff"/>
+    <circle cx="-7.5" cy="-62" r="3.1" fill="${C.ink}"/><circle cx="9.5" cy="-62" r="3.1" fill="${C.ink}"/>`;
+  if(blush) g += `<circle cx="-15" cy="-52" r="3.5" fill="${C.rd}" opacity=".25"/><circle cx="15" cy="-52" r="3.5" fill="${C.rd}" opacity=".25"/>`;
+  g += stache ? `<path d="M-11 -50 q5 -6 11 -1 q6 -5 11 1 q-5 4 -11 0 q-6 4 -11 0z" fill="${C.ink}"/><path d="M-5 -45 q5 4 10 0" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+              : `<path d="M-7 -50 q7 7 14 0" stroke="${C.ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  if(glasses) g += `<g stroke="${C.rdD}" stroke-width="2.6" fill="none"><circle cx="-8.5" cy="-63" r="8.5"/><circle cx="8.5" cy="-63" r="8.5"/><path d="M0 -63h0.1"/></g>`;
+  if(arms==='cheeks') g += sl(A[0]) + sl(A[2]);
+  g += hand(...A[1]) + hand(...A[3]);
+  return g + '</g>';
+}
+const svg = (vb, inner, cls='hero') => `<svg class="${cls}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const bush = (x,y,s=1,c=C.grD,c2=C.gr) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 q-4 -30 14 -40 q4 22 -14 40z" fill="${c}"/><path d="M4 0 q10 -34 30 -36 q-6 26 -30 36z" fill="${c2}"/><path d="M2 0 q-26 -12 -30 -30 q24 2 30 30z" fill="${c2}"/></g>`;
+const burst = (x,y,c=C.ol) => `<g transform="translate(${x} ${y})" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M0 0 l-5 -11M10 2 l6 -10M16 12 l11 -3"/></g>`;
+const spark = (x,y,r=6,c=C.ol) => `<path transform="translate(${x} ${y})" d="M0 ${-r} Q1.5 -1.5 ${r} 0 Q1.5 1.5 0 ${r} Q-1.5 1.5 ${-r} 0 Q-1.5 -1.5 0 ${-r}z" fill="${c}"/>`;
+
+const ART = {
+  home: () => svg('0 0 340 200', `
+    <rect width="340" height="200" rx="28" fill="${C.mi}"/>
+    <circle cx="292" cy="44" r="20" fill="${C.ol}"/>${spark(250,30,7,'#fff')}${spark(320,86,5,'#fff')}
+    <path d="M0 160 q80 -26 170 -6 q90 18 170 -10 v28 a28 28 0 0 1 -28 28 h-284 a28 28 0 0 1 -28 -28z" fill="${C.gr}"/>
+    <rect x="40" y="74" width="124" height="98" rx="6" fill="#fff"/>
+    <path d="M26 84 L102 26 L178 84z" fill="${C.rd}" stroke="${C.rd}" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="86" y="112" width="34" height="60" rx="17" fill="${C.gr}"/><circle cx="111" cy="144" r="3" fill="${C.ink}"/>
+    <rect x="52" y="98" width="26" height="26" rx="6" fill="${C.ol}"/><path d="M65 98v26M52 111h26" stroke="#fff" stroke-width="3"/>
+    <rect x="128" y="98" width="26" height="26" rx="6" fill="${C.ol}"/><path d="M141 98v26M128 111h26" stroke="#fff" stroke-width="3"/>
+    ${bush(22,176,.9)}${bush(178,176,.7)}
+    ${person({x:214,y:122,s:.62,shirt:C.rd,hair:'long',arms:'wave'})}
+    ${person({x:262,y:128,s:.56,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,skin:C.skL})}
+    ${person({x:306,y:144,s:.42,shirt:C.gr,pants:C.ink,hair:'curly',skin:C.skD})}`),
+  lease: () => svg('0 0 340 170', `
+    <rect width="340" height="170" rx="28" fill="${C.olT}"/>
+    <path d="M0 140 q90 -18 180 0 t160 -6 v8 a28 28 0 0 1 -28 28 h-284 a28 28 0 0 1 -28 -28z" fill="${C.mi}"/>
+    ${person({x:110,y:110,s:.62,shirt:C.gr,hair:'bun',arms:'hold'})}
+    <g transform="rotate(-6 112 120)"><rect x="80" y="92" width="64" height="74" rx="8" fill="#fff"/><path d="M92 108h40M92 120h40M92 132h28M92 144h36" stroke="${C.ol}" stroke-width="5" stroke-linecap="round"/></g>
+    <circle cx="86" cy="104" r="7" fill="${C.sk}"/><circle cx="138" cy="100" r="7" fill="${C.sk}"/>
+    ${burst(150,40)}
+    <g transform="translate(214 58)"><circle r="30" fill="${C.mi}" stroke="${C.ink}" stroke-width="9"/><circle cx="-9" cy="-9" r="7" fill="#fff"/><path d="M22 22 L44 44" stroke="${C.rd}" stroke-width="15" stroke-linecap="round"/></g>
+    <g transform="translate(284 118) rotate(-10)"><rect x="-30" y="-17" width="60" height="34" rx="8" fill="${C.gr}"/><circle r="11" fill="#fff"/><text y="5.5" text-anchor="middle" font-size="16" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">$</text></g>
+    ${spark(300,40,7,'#fff')}${spark(176,150,5,C.ol)}`),
+  case: () => svg('0 0 340 180', `
+    <rect width="340" height="180" rx="28" fill="${C.rdT}"/>
+    <path d="M0 28 a28 28 0 0 1 28 -28 h284 a28 28 0 0 1 28 28 v14 h-340z" fill="${C.olT}"/>
+    <path d="M150 42 l8 10 l-6 8 l9 9" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${[[160,80,1],[166,112,.8],[156,138,.65]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -14 q11 14 11 22 a11 11 0 0 1 -22 0 q0 -8 11 -22z" fill="${C.miD}"/>`).join('')}
+    <path d="M138 150 h50 l-6 26 h-38z" fill="${C.rd}"/><rect x="134" y="146" width="58" height="8" rx="4" fill="${C.rdD}"/>
+    ${person({x:72,y:116,s:.6,shirt:C.ol,pants:C.grD,hair:'short',stache:true,arms:'cheeks',skin:C.skD})}
+    ${person({x:262,y:116,s:.6,shirt:C.gr,hair:'long',arms:'phone',flip:true})}
+    <rect x="227" y="68" width="16" height="26" rx="4" fill="${C.ink}" transform="rotate(-12 235 81)"/>
+    ${burst(104,70,C.rd)}${spark(310,70,7,C.ol)}`),
+  community: () => svg('0 0 340 180', `
+    <rect width="340" height="180" rx="28" fill="${C.grT}"/>
+    <path d="M0 150 q170 -30 340 0 v2 a28 28 0 0 1 -28 28 h-284 a28 28 0 0 1 -28 -28z" fill="${C.gr}"/>
+    <g><path d="M92 18 h70 a14 14 0 0 1 14 14 v12 a14 14 0 0 1 -14 14 h-46 l-12 12 v-12 h-12 a14 14 0 0 1 -14 -14 v-12 a14 14 0 0 1 14 -14z" fill="#fff"/>
+      <circle cx="110" cy="38" r="5" fill="${C.ink}"/><circle cx="127" cy="38" r="5" fill="${C.ink}"/><circle cx="144" cy="38" r="5" fill="${C.ink}"/></g>
+    <g><path d="M214 26 h52 a14 14 0 0 1 14 14 v8 a14 14 0 0 1 -14 14 h-8 v12 l-12 -12 h-32 a14 14 0 0 1 -14 -14 v-8 a14 14 0 0 1 14 -14z" fill="#fff"/>
+      <path d="M240 54 l-10 -10 a6 6 0 0 1 10 -7 a6 6 0 0 1 10 7z" fill="${C.rd}"/></g>
+    ${person({x:64,y:118,s:.56,shirt:C.rd,hair:'curly',arms:'down',skin:C.skD})}
+    ${person({x:170,y:114,s:.62,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,arms:'hold',skin:C.skL})}
+    ${person({x:276,y:118,s:.58,shirt:C.miD,hair:'short',stache:true,arms:'wave'})}
+    ${spark(30,40,6,C.ol)}${spark(318,34,7,C.ol)}`),
+  leak: () => svg('0 0 80 80', `<circle cx="40" cy="40" r="40" fill="#fff"/>
+    <rect x="8" y="10" width="64" height="10" rx="5" fill="${C.ink}" opacity=".15"/>
+    <path d="M40 24 q14 17 14 27 a14 14 0 0 1 -28 0 q0 -10 14 -27z" fill="${C.miD}"/><circle cx="35" cy="51" r="4" fill="#fff"/>
+    <path d="M22 66 h36 l-4 10 h-28z" fill="${C.rd}"/>`, 'art'),
+  photo: () => svg('0 0 120 80', `<rect width="120" height="80" fill="${C.mi}"/><rect width="120" height="16" fill="${C.olT}"/>
+    <path d="M58 16 l4 6 l-4 5" stroke="${C.ink}" stroke-width="2" fill="none"/><path d="M60 34 q8 10 8 15 a8 8 0 0 1 -16 0 q0 -5 8 -15z" fill="${C.miD}"/>
+    <path d="M0 64 h120 v16 h-120z" fill="${C.olT}"/>`, ''),
+};
+const face = (o) => `<span class="face">${svg('-40 -98 80 80', `<rect x="-40" y="-98" width="80" height="80" fill="${o.bg}"/>${person({...o, legs:false})}`, '')}</span>`;
+
+/* Pictograms, after the storyboard: lease, rights, home problems … */
+const P = {
+  lease:   [C.olT, `<rect x="13" y="8" width="21" height="29" rx="3" fill="#fff"/><path d="M28 8 l6 6 h-6z" fill="${C.ol}"/><path d="M17 17h11M17 22h13M17 27h8" stroke="${C.ol}" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="${C.mi}" stroke="${C.ink}" stroke-width="3"/><path d="M37 37 l5 5" stroke="${C.rd}" stroke-width="4.5" stroke-linecap="round"/>`],
+  rights:  [C.grT, `<path d="M10 12 h28 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5z" fill="${C.gr}"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">?</text>`],
+  records: [C.rdT, `<path d="M7 24 L24 9 L41 24z" fill="${C.rd}" stroke="${C.rd}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="23" width="24" height="17" rx="2" fill="#fff"/><rect x="22.3" y="26" width="3.4" height="8" rx="1.7" fill="${C.ink}"/><circle cx="24" cy="37" r="1.9" fill="${C.ink}"/>`],
+  community:[C.mi, `<circle cx="17" cy="18" r="6" fill="${C.sk}"/><path d="M8 38 a9 9 0 0 1 18 0z" fill="${C.rd}"/><circle cx="31" cy="20" r="6" fill="${C.skD}"/><path d="M22 38 a9 9 0 0 1 18 0z" fill="${C.ol}"/><path d="M29 7 l-3 -3 a2 2 0 0 1 3 -2 a2 2 0 0 1 3 2z" fill="${C.rd}"/>`],
+  rent:    [C.grT, `<rect x="7" y="15" width="34" height="19" rx="4" fill="${C.gr}"/><circle cx="24" cy="24.5" r="6.5" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">$</text>`],
+  due:     [C.rdT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.rd}"/><text x="24" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">1</text>`],
+  dates:   [C.olT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.ol}"/><path d="M17 28 l5 5 l9 -9" stroke="${C.grD}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
+  deposit: [C.mi, `<ellipse cx="24" cy="27" rx="14" ry="11" fill="${C.rdL}"/><circle cx="36" cy="26" r="4.5" fill="${C.rd}"/><circle cx="20" cy="24" r="1.8" fill="${C.ink}"/><path d="M16 37 v4 M30 37 v4" stroke="${C.rdL}" stroke-width="4" stroke-linecap="round"/><path d="M12 18 l-3 -4 l6 1z" fill="${C.rdL}"/><circle cx="25" cy="11" r="5" fill="${C.ol}"/><rect x="21" y="16" width="8" height="2.4" rx="1.2" fill="${C.ink}"/>`],
+  you:     [C.grT, `<circle cx="19" cy="15" r="6" fill="${C.sk}"/><path d="M10 38 a9 11 0 0 1 18 0z" fill="${C.gr}"/><path d="M32 8 v24" stroke="${C.olD}" stroke-width="3" stroke-linecap="round"/><path d="M26 32 h12 l2 8 h-16z" fill="${C.ol}"/>`],
+  landlord:[C.olT, `<path d="M30 9 a9 9 0 0 0 -8 12 l-12 12 a3.5 3.5 0 0 0 5 5 l12 -12 a9 9 0 0 0 12 -8 l-5 4 l-5 -1 l-1 -5z" fill="${C.rd}"/>`],
+  pets:    [C.mi, `<ellipse cx="24" cy="30" rx="9" ry="7.5" fill="${C.olD}"/><circle cx="14" cy="21" r="3.6" fill="${C.olD}"/><circle cx="20" cy="15" r="3.6" fill="${C.olD}"/><circle cx="28" cy="15" r="3.6" fill="${C.olD}"/><circle cx="34" cy="21" r="3.6" fill="${C.olD}"/>`],
+  heat:    [C.rdT, `<path d="M24 7 q12 12 12 22 a12 12 0 0 1 -24 0 q0 -7 6 -12 q0 6 4 8 q-2 -10 2 -18z" fill="${C.rd}"/><path d="M24 26 q6 5 6 9 a6 6 0 0 1 -12 0 q0 -4 6 -9z" fill="${C.ol}"/>`],
+  lock:    [C.olT, `<path d="M17 22 v-5 a7 7 0 0 1 14 0 v5" stroke="${C.ink}" stroke-width="3.5" fill="none"/><rect x="12" y="21" width="24" height="18" rx="5" fill="${C.ol}"/><circle cx="24" cy="29" r="2.6" fill="${C.ink}"/><rect x="23" y="30" width="2" height="5" fill="${C.ink}"/>`],
+  bell:    [C.olT, `<path d="M24 9 a10 10 0 0 1 10 10 v8 l4 6 h-28 l4 -6 v-8 a10 10 0 0 1 10 -10z" fill="${C.ol}"/><circle cx="24" cy="36" r="4" fill="${C.rd}"/>${''}<path d="M38 12 l3 -3 M40 19 h4" stroke="${C.rd}" stroke-width="2.6" stroke-linecap="round"/>`],
+  drop:    [C.mi, `<path d="M24 8 q13 15 13 23 a13 13 0 0 1 -26 0 q0 -8 13 -23z" fill="${C.miD}"/><circle cx="19" cy="31" r="3.5" fill="#fff"/>`],
+  phone:   [C.grT, `<rect x="16" y="8" width="16" height="32" rx="4" fill="${C.ink}"/><rect x="18.5" y="12" width="11" height="21" rx="1.5" fill="${C.gr}"/><path d="M36 14 q4 4 0 8 M39 11 q7 7 0 14" stroke="${C.grD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`],
+  chat:    [C.olT, `<path d="M10 12 h28 a5 5 0 0 1 5 5 v12 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-12 a5 5 0 0 1 5 -5z" fill="#fff"/><path d="M14 20h20M14 26h13" stroke="${C.ol}" stroke-width="3" stroke-linecap="round"/>`],
+  camera:  [C.rdT, `<path d="M9 17 h7 l3 -5 h10 l3 5 h7 a2 2 0 0 1 2 2 v16 a2 2 0 0 1 -2 2 h-30 a2 2 0 0 1 -2 -2 v-16 a2 2 0 0 1 2 -2z" fill="${C.rd}"/><circle cx="24" cy="26" r="7" fill="#fff"/><circle cx="24" cy="26" r="3.5" fill="${C.ink}"/>`],
+  city:    [C.mi, `<rect x="10" y="16" width="14" height="24" rx="2" fill="${C.ol}"/><rect x="24" y="9" width="15" height="31" rx="2" fill="${C.miD}"/><path d="M14 21h6M14 27h6M14 33h6M28 15h7M28 21h7M28 27h7M28 33h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`],
+  legal:   [C.grT, `<path d="M24 9 v29 M15 38 h18 M10 15 h28" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><path d="M5 26 l5 -11 l5 11z M33 26 l5 -11 l5 11z" fill="none" stroke="${C.ink}" stroke-width="1.6"/><path d="M4 26 a6 5 0 0 0 12 0z M32 26 a6 5 0 0 0 12 0z" fill="${C.gr}"/>`],
+  pdf:     [C.rdT, `<rect x="13" y="8" width="22" height="31" rx="3" fill="#fff"/><path d="M29 8 l6 6 h-6z" fill="${C.rd}"/><rect x="9" y="22" width="22" height="11" rx="3" fill="${C.rd}"/><text x="20" y="30.5" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">PDF</text>`],
+};
+const pic = (n) => `<span class="pic">${svg('0 0 48 48', `<circle cx="24" cy="24" r="24" fill="${P[n][0]}"/>${P[n][1]}`, '')}</span>`;
+
 /* ================= Web app ================= */
 const PAGES = {
   home: { url:'renter.app/home', html:()=>`
-    <div class="h1">Hi, Ana</div>
+    ${ART.home()}
+    <div class="h1">Hi, Ana!</div>
     <p class="lead">You moved in 2 weeks ago. Rent is due Dec 1. One problem needs attention.</p>
     <button class="listen" data-say="Hi Ana. You moved in 2 weeks ago. Rent is due December 1st. One problem needs attention: a water leak in the bedroom ceiling. Next step: send a written repair request."><span class="pb">${ic('play',14)}</span>Listen to summary</button>
-    <div class="attn"><span class="tag">Needs attention</span><h3>Water leak — bedroom ceiling</h3>
-      <p class="muted">Leaking for 2 weeks · waiting for repair</p>
-      <p style="font-size:15px;font-weight:600;margin-top:10px">Next step: send a written repair request.</p>
+    <div class="attn"><div><span class="tag">Needs attention</span></div>${ART.leak()}
+      <h3>Water leak — bedroom ceiling</h3>
+      <div><p class="muted">Leaking 2 weeks · waiting for repair</p><p style="font-size:15px;font-weight:800;margin-top:8px">Next: send a written repair request.</p></div>
       <button class="go btn-d" data-go="case">View case</button></div>
     <div class="tiles">
-      <button class="tile" data-go="lease"><span class="ico">${ic('doc',18)}</span><b>My lease</b><span>$1,850 · due Dec 1</span></button>
-      <button class="tile" data-go="lease" data-anchor="law"><span class="ico">${ic('scale',18)}</span><b>My rights</b><span>3 saved for you</span></button>
-      <button class="tile" data-go="case"><span class="ico">${ic('folder',18)}</span><b>My housing records</b><span>1 open case</span></button>
-      <button class="tile" data-go="community"><span class="ico">${ic('people',18)}</span><b>Community</b><span>12 stories near you</span></button>
+      <button class="tile" data-go="lease">${pic('lease')}<b>My lease</b><span>$1,850 · due Dec 1</span></button>
+      <button class="tile" data-go="lease" data-anchor="law">${pic('rights')}<b>My rights</b><span>3 saved for you</span></button>
+      <button class="tile" data-go="case">${pic('records')}<b>My housing records</b><span>1 open case</span></button>
+      <button class="tile" data-go="community">${pic('community')}<b>Community</b><span>12 stories near you</span></button>
     </div>` },
   lease: { url:'renter.app/lease', html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    ${ART.lease()}
     <div class="h1">My lease</div>
     <p class="muted">2150 Mission St, Apt 3 · signed Nov 16, 2026</p>
-    <button class="listen" data-say="Your lease. Rent is 1,850 dollars a month, due on the 1st. The lease runs from November 16, 2026 to November 15, 2027. Your security deposit is 1,850 dollars. You pay rent on time, keep it clean and report repairs in writing. Your landlord handles repairs, heat, water and building safety."><span class="pb">${ic('play',14)}</span>Listen to your lease</button>
+    <button class="listen" data-say="Your lease. Rent is 1,850 dollars a month, due on the 1st. The lease runs from November 16, 2026 to November 15, 2027. Your security deposit is 1,850 dollars. No pets. You pay rent on time, keep it clean and report repairs in writing. Your landlord handles repairs, heat, water and building safety."><span class="pb">${ic('play',14)}</span>Listen to your lease</button>
     <div class="sec">From your lease</div>
     <div class="rows">
-      ${[['Monthly rent','$1,850','Lease · page 2'],['Payment due','1st of each month','Lease · page 2'],['Lease dates','Nov 16, 2026 – Nov 15, 2027','Lease · page 1'],['Security deposit','$1,850','Lease · page 3'],['Your responsibilities','Pay rent on time, keep it clean, report repairs in writing','Lease · page 4'],['Landlord’s responsibilities','Repairs, heat, water and building safety','Lease · page 5']]
-        .map(r=>`<div class="irow" data-say="${r[0]}: ${r[1]}"><div class="tx"><div class="l">${r[0]}</div><div class="v">${r[1]}</div><div class="s">${r[2]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
+      ${[['rent','Monthly rent','$1,850','Lease · page 2'],['due','Payment due','1st of each month','Lease · page 2'],['dates','Lease dates','Nov 16, 2026 – Nov 15, 2027','Lease · page 1'],['deposit','Security deposit','$1,850','Lease · page 3'],['pets','Pets','Not allowed','Lease · page 4'],['you','You','Pay rent on time, keep it clean, report repairs in writing','Lease · page 4'],['landlord','Landlord','Repairs, heat, water and building safety','Lease · page 5']]
+        .map(r=>`<div class="irow" data-say="${r[1]}: ${r[2]}">${pic(r[0])}<div class="tx"><div class="l">${r[1]}</div><div class="v">${r[2]}</div><div class="s">${r[3]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
     </div>
-    <div class="sec" id="law">What the law says</div>
+    <div class="sec" id="law">3 things the law says</div>
     <div class="rows">
-      <div class="irow" data-say="Your deposit must be returned within 21 days of moving out."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">Deposit returned in 21 days</div><div class="s">CA Civil Code §1950.5</div></div><span class="pb o">${ic('play',14)}</span></div>
-      <div class="irow" data-say="Your landlord must keep your home livable and make repairs in a reasonable time."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">Repairs in a reasonable time</div><div class="s">CA Civil Code §1941.1</div></div><span class="pb o">${ic('play',14)}</span></div>
-      <div class="irow" data-say="Your landlord must give 24 hours written notice before entering."><span>${ic('scale',20)}</span><div class="tx"><div class="v" style="font-size:15px">24 hours’ notice to enter</div><div class="s">CA Civil Code §1954</div></div><span class="pb o">${ic('play',14)}</span></div>
+      ${[['deposit','Deposit back in 21 days','CA Civil Code §1950.5','Your deposit must be returned within 21 days of moving out.'],
+         ['heat','Heat and water must work','CA Civil Code §1941.1','Your landlord must keep heat, water and the building in working order, and repair problems in a reasonable time.'],
+         ['bell','24 hours’ notice to enter','CA Civil Code §1954','Your landlord must give 24 hours written notice before entering.']]
+        .map(r=>`<div class="irow" data-say="${r[3]}">${pic(r[0])}<div class="tx"><div class="v" style="font-size:15.5px">${r[1]}</div><div class="s">${r[2]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
     </div>
-    <div class="box" style="display:flex;align-items:center;gap:12px"><span class="ico" style="width:40px;height:40px;border-radius:8px;background:var(--g100);display:grid;place-items:center">${ic('doc',20)}</span>
-      <div style="flex:1"><b style="font-size:15px">Original lease</b><div class="muted" style="font-size:13px">Lease_Mission_St.pdf · 8 pages</div></div>
-      <button class="pill" data-toast="Opens PDF">Open</button></div>` },
+    <div class="irow">${pic('pdf')}<div class="tx"><div class="v" style="font-size:15.5px">Original lease</div><div class="s">Lease_Mission_St.pdf · 8 pages</div></div><button class="pill" data-toast="Opens PDF">Open</button></div>` },
   case: { url:'renter.app/cases/water-leak', html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    ${ART.case()}
     <span class="tag">Waiting for repair</span>
     <div class="h1" style="margin-top:8px">Water leak — bedroom ceiling</div>
     <button class="listen" data-say="Water leak in the bedroom ceiling. Leaking since November 16. On November 22 your landlord said he would send someone next week. No repair yet. Suggested next steps: send a written repair request. If it isn't fixed, ask the city for a housing inspection."><span class="pb">${ic('play',14)}</span>Listen to case summary</button>
     <div class="ai"><div class="top"><span class="tag o">AI summary</span><button class="edit" data-edit>${ic('pen',13)}Correct</button></div>
       <p class="lead" style="font-size:15.5px">Leaking since Nov 16. On Nov 22 your landlord said he would send someone “next week.” No repair yet.</p></div>
-    <div class="box"><h4>Suggested next steps</h4><ol><li>Send a written repair request. Renter can draft it for you.</li><li>If it isn’t fixed, ask the city for a housing inspection.</li></ol>
-      <button class="go btn-d" style="width:100%;min-height:48px;border-radius:24px;font-weight:600;margin-top:6px" data-act="draft">Draft request in WhatsApp</button></div>
+    <div class="box"><h4>Next steps</h4><ol><li>Send a written repair request. Renter can draft it.</li><li>Not fixed? Ask the city for a housing inspection.</li></ol>
+      <button class="btn-d" style="width:100%;min-height:50px;border-radius:26px;font-weight:800;font-size:16px;margin-top:6px" data-act="draft">Draft request in WhatsApp</button></div>
     <div class="tlhead"><h3>Timeline</h3><button class="pill" data-act="evidence">${ic('plus',16)}Add evidence</button></div>
-    <div class="legend"><span><i class="dotf"></i>Original — unchanged</span><span><i class="doth"></i>AI summary — tap ✎ to correct</span></div>
+    <div class="legend"><span><i class="dotf"></i>Original</span><span><i class="doth"></i>AI summary — tap ✎ to fix</span></div>
     <div class="tl">
-      <div class="ti ai2"><i class="doth"></i><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 16</div><div class="t">Problem started</div><div class="b">The bedroom ceiling started leaking.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div>
-      <div class="ti ai2"><i class="doth"></i><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 20</div><div class="t">Phone call with landlord</div><div class="b">You called Mark. He said he was busy and would get back to you.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div>
-      <div class="ti"><i class="dotf"></i><div class="d">Nov 22</div><div class="t">Message from landlord</div><div class="b">“Hi Ana, got your text. I’ll send someone to look at the ceiling next week. – Mark”</div><div class="f"><span class="tag">Original</span>Forwarded in WhatsApp</div></div>
-      <div class="ti"><i class="dotf"></i><div class="d">Nov 30</div><div class="t">Photo of the leak</div><div class="b">Bedroom ceiling, this morning</div><div class="ph">${ic('image',22)}</div><div class="f"><span class="tag">Original</span>Sent in WhatsApp</div></div>
+      <div class="ti ai2"><i class="doth"></i>${pic('drop')}<div><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 16</div><div class="t">Problem started</div><div class="b">The bedroom ceiling started leaking.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div></div>
+      <div class="ti ai2"><i class="doth"></i>${pic('phone')}<div><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 20</div><div class="t">Call with landlord</div><div class="b">You called Mark. He said he was busy and would get back to you.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div></div>
+      <div class="ti"><i class="dotf"></i>${pic('chat')}<div><div class="d">Nov 22</div><div class="t">Message from landlord</div><div class="b">“Hi Ana, got your text. I’ll send someone to look at the ceiling next week. – Mark”</div><div class="f"><span class="tag ink">Original</span>Forwarded in WhatsApp</div></div></div>
+      <div class="ti"><i class="dotf"></i>${pic('camera')}<div><div class="d">Nov 30</div><div class="t">Photo of the leak</div><div class="b">Bedroom ceiling, this morning</div><div class="ph">${ART.photo()}</div><div class="f"><span class="tag ink">Original</span>Sent in WhatsApp</div></div></div>
     </div>` },
   community: { url:'renter.app/community', html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
+    ${ART.community()}
     <div class="h1">Community</div>
     <p class="muted">Stories from renters near you · Mission District</p>
-    <div class="chips"><button class="on" data-chip>Water leaks</button><button data-chip>My area</button><button data-chip>My landlord</button></div>
-    <div class="req" id="req"><div class="hd"><span class="pic" style="width:30px;height:30px;border-radius:50%;background:var(--g100);display:grid;place-items:center">${ic('person',15)}</span>Connection request</div>
-      <p>The renter from “Kitchen ceiling leak” agreed to talk. Share your first name and WhatsApp number with them?</p>
+    <div class="chips" style="margin-top:12px"><button class="on" data-chip>Water leaks</button><button data-chip>My area</button><button data-chip>My landlord</button></div>
+    <div class="req" id="req"><div class="hd">${face({bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.skD})}Connection request</div>
+      <p>The renter from “Kitchen ceiling leak” agreed to talk. Share your first name and WhatsApp number?</p>
       <div class="act"><button class="btn-d" data-act="share">Share and connect</button><button class="btn-o" data-act="decline">Not now</button></div></div>
     <div class="h2">Stories</div>
     <div class="rows">
-      ${[['Kitchen ceiling leak — fixed in two weeks','2:10 · Translated from Spanish','I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'],
-         ['Mold after a leak: what I documented','1:45 · In English','I took a photo every week and kept every text. That record got the mold cleaned.'],
-         ['How I got a city inspection','3:02 · Translated from Cantonese','I called 311 and asked for a housing inspection. The inspector came in ten days.']]
-        .map(r=>`<div class="irow" data-say="${r[2]}"><span class="pb">${ic('play',14)}</span><div class="tx"><div class="v" style="font-size:15px">${r[0]}</div><div class="s">${r[1]}</div></div><span class="chev">${ic('chevR',18)}</span></div>`).join('')}
+      ${[[{bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.skD},'Kitchen ceiling leak — fixed in two weeks','2:10 · Translated from Spanish','I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'],
+         [{bg:C.grT,shirt:C.gr,hair:'long'},'Mold after a leak: what I documented','1:45 · In English','I took a photo every week and kept every text. That record got the mold cleaned.'],
+         [{bg:C.olT,shirt:C.ol,hair:'short',stache:true,skin:C.skL},'How I got a city inspection','3:02 · Translated from Cantonese','I called 311 and asked for a housing inspection. The inspector came in ten days.']]
+        .map(r=>`<div class="irow" data-say="${r[3]}">${face(r[0])}<div class="tx"><div class="v" style="font-size:15.5px">${r[1]}</div><div class="s">${r[2]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
     </div>
     <div class="h2">Resources</div>
     <div class="rows">
-      <button class="irow" data-toast="Opens sf.gov"><span>${ic('link',18)}</span><div class="tx"><div class="v" style="font-size:15px">Housing Inspection Services</div><div class="s">City of San Francisco · request an inspection</div></div><span class="chev">${ic('chevR',18)}</span></button>
-      <button class="irow" data-toast="Opens resource"><span>${ic('link',18)}</span><div class="tx"><div class="v" style="font-size:15px">Free tenant counseling</div><div class="s">Local tenant organization · in many languages</div></div><span class="chev">${ic('chevR',18)}</span></button>
+      <button class="irow" data-toast="Opens sf.gov">${pic('city')}<div class="tx"><div class="v" style="font-size:15.5px">Housing Inspection Services</div><div class="s">City of San Francisco · request an inspection</div></div><span class="chev">${ic('chevR',18)}</span></button>
+      <button class="irow" data-toast="Opens resource">${pic('legal')}<div class="tx"><div class="v" style="font-size:15.5px">Free tenant counseling</div><div class="s">Local tenant group · many languages</div></div><span class="chev">${ic('chevR',18)}</span></button>
     </div>` }
 };
 function openWeb(name, anchor){
@@ -719,6 +872,7 @@ $('#web').addEventListener('click', e=>{
   if(a==='decline'){ $('#req').remove(); toast('Nothing shared'); }
 });
 $('#webX').onclick = backToChat;
+$('#pinBar').onclick = () => openWeb('home');
 
 /* ================= Navigation / jump ================= */
 function resetChat(){
