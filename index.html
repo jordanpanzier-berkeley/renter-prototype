@@ -643,10 +643,10 @@ $('#camBtn').onclick = () => { if(!fulfil('photo')) toast('No photo needed now')
 /* ================= Art (flat, rounded, friendly) ================= */
 const C = { w:'#fff', ol:'#c4bf33', olT:'#f3f1cf', olD:'#6e6a10', rd:'#ff3319', rdT:'#ffe0da', rdD:'#c4220c', rdL:'#ff9d8f',
   gr:'#33ff7d', grT:'#d4ffe3', grD:'#0f9a43', mi:'#bfffe6', miD:'#4fd8a6', ink:'#16261d',
-  sk:'#e1792a', skL:'#eea064', skD:'#b25a17', gray:'#e4f2ec' };
+  pk:'#ff9d8f', bl:'#4fd8a6', gray:'#e4f2ec' };
 
 function person(o){
-  const {x=0,y=0,s=1,skin=C.sk,shirt=C.gr,pants=C.ink,hair='short',hc=C.ink,glasses=false,stache=false,arms='down',legs=true,flip=false,blush=true} = o;
+  const {x=0,y=0,s=1,skin=C.pk,shirt=C.gr,pants=C.ink,hair='short',hc=C.ink,glasses=false,stache=false,arms='down',legs=true,flip=false,blush=true} = o;
   const sl = (d) => `<path d="${d}" stroke="${shirt}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
   const hand = (cx,cy) => `<circle cx="${cx}" cy="${cy}" r="7.5" fill="${skin}"/>`;
   let g = `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">`;
@@ -695,15 +695,15 @@ const ART = {
     <rect x="52" y="98" width="26" height="26" rx="6" fill="${C.ol}"/><path d="M65 98v26M52 111h26" stroke="#fff" stroke-width="3"/>
     <rect x="128" y="98" width="26" height="26" rx="6" fill="${C.ol}"/><path d="M141 98v26M128 111h26" stroke="#fff" stroke-width="3"/>
     ${bush(22,176,.9)}${bush(178,176,.7)}
-    ${person({x:214,y:122,s:.62,shirt:C.rd,hair:'long',arms:'wave'})}
-    ${person({x:262,y:128,s:.56,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,skin:C.skL})}
-    ${person({x:306,y:144,s:.42,shirt:C.gr,pants:C.ink,hair:'curly',skin:C.skD})}`),
+    ${person({x:214,y:122,s:.62,shirt:C.rd,hair:'long',arms:'wave',skin:C.pk})}
+    ${person({x:262,y:128,s:.56,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,skin:C.bl})}
+    ${person({x:306,y:144,s:.42,shirt:C.gr,pants:C.ink,hair:'curly',skin:C.rd})}`),
   lease: () => svg('0 0 340 170', `
     <rect width="340" height="170" rx="28" fill="${C.olT}"/>
     <path d="M0 140 q90 -18 180 0 t160 -6 v8 a28 28 0 0 1 -28 28 h-284 a28 28 0 0 1 -28 -28z" fill="${C.mi}"/>
-    ${person({x:110,y:110,s:.62,shirt:C.gr,hair:'bun',arms:'hold'})}
+    ${person({x:110,y:110,s:.62,shirt:C.gr,hair:'bun',arms:'hold',skin:C.rd})}
     <g transform="rotate(-6 112 120)"><rect x="80" y="92" width="64" height="74" rx="8" fill="#fff"/><path d="M92 108h40M92 120h40M92 132h28M92 144h36" stroke="${C.ol}" stroke-width="5" stroke-linecap="round"/></g>
-    <circle cx="86" cy="104" r="7" fill="${C.sk}"/><circle cx="138" cy="100" r="7" fill="${C.sk}"/>
+    <circle cx="86" cy="104" r="7" fill="${C.rd}"/><circle cx="138" cy="100" r="7" fill="${C.rd}"/>
     ${burst(150,40)}
     <g transform="translate(214 58)"><circle r="30" fill="${C.mi}" stroke="${C.ink}" stroke-width="9"/><circle cx="-9" cy="-9" r="7" fill="#fff"/><path d="M22 22 L44 44" stroke="${C.rd}" stroke-width="15" stroke-linecap="round"/></g>
     <g transform="translate(284 118) rotate(-10)"><rect x="-30" y="-17" width="60" height="34" rx="8" fill="${C.gr}"/><circle r="11" fill="#fff"/><text y="5.5" text-anchor="middle" font-size="16" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">$</text></g>
@@ -714,8 +714,8 @@ const ART = {
     <path d="M150 42 l8 10 l-6 8 l9 9" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     ${[[160,80,1],[166,112,.8],[156,138,.65]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -14 q11 14 11 22 a11 11 0 0 1 -22 0 q0 -8 11 -22z" fill="${C.miD}"/>`).join('')}
     <path d="M138 150 h50 l-6 26 h-38z" fill="${C.rd}"/><rect x="134" y="146" width="58" height="8" rx="4" fill="${C.rdD}"/>
-    ${person({x:72,y:116,s:.6,shirt:C.ol,pants:C.grD,hair:'short',stache:true,arms:'cheeks',skin:C.skD})}
-    ${person({x:262,y:116,s:.6,shirt:C.gr,hair:'long',arms:'phone',flip:true})}
+    ${person({x:72,y:116,s:.6,shirt:C.ol,pants:C.grD,hair:'short',stache:true,arms:'cheeks',skin:C.gr})}
+    ${person({x:262,y:116,s:.6,shirt:C.rd,hair:'long',arms:'phone',flip:true,skin:C.bl})}
     <rect x="227" y="68" width="16" height="26" rx="4" fill="${C.ink}" transform="rotate(-12 235 81)"/>
     ${burst(104,70,C.rd)}${spark(310,70,7,C.ol)}`),
   community: () => svg('0 0 340 180', `
@@ -725,9 +725,9 @@ const ART = {
       <circle cx="110" cy="38" r="5" fill="${C.ink}"/><circle cx="127" cy="38" r="5" fill="${C.ink}"/><circle cx="144" cy="38" r="5" fill="${C.ink}"/></g>
     <g><path d="M214 26 h52 a14 14 0 0 1 14 14 v8 a14 14 0 0 1 -14 14 h-8 v12 l-12 -12 h-32 a14 14 0 0 1 -14 -14 v-8 a14 14 0 0 1 14 -14z" fill="#fff"/>
       <path d="M240 54 l-10 -10 a6 6 0 0 1 10 -7 a6 6 0 0 1 10 7z" fill="${C.rd}"/></g>
-    ${person({x:64,y:118,s:.56,shirt:C.rd,hair:'curly',arms:'down',skin:C.skD})}
-    ${person({x:170,y:114,s:.62,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,arms:'hold',skin:C.skL})}
-    ${person({x:276,y:118,s:.58,shirt:C.miD,hair:'short',stache:true,arms:'wave'})}
+    ${person({x:64,y:118,s:.56,shirt:C.rd,hair:'curly',arms:'down',skin:C.bl})}
+    ${person({x:170,y:114,s:.62,shirt:C.ol,pants:C.grD,hair:'bun',hc:C.gray,glasses:true,arms:'hold',skin:C.pk})}
+    ${person({x:276,y:118,s:.58,shirt:C.miD,hair:'short',stache:true,arms:'wave',skin:C.rd})}
     ${spark(30,40,6,C.ol)}${spark(318,34,7,C.ol)}`),
   leak: () => svg('0 0 80 80', `<circle cx="40" cy="40" r="40" fill="#fff"/>
     <rect x="8" y="10" width="64" height="10" rx="5" fill="${C.ink}" opacity=".15"/>
@@ -744,12 +744,12 @@ const P = {
   lease:   [C.olT, `<rect x="13" y="8" width="21" height="29" rx="3" fill="#fff"/><path d="M28 8 l6 6 h-6z" fill="${C.ol}"/><path d="M17 17h11M17 22h13M17 27h8" stroke="${C.ol}" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="${C.mi}" stroke="${C.ink}" stroke-width="3"/><path d="M37 37 l5 5" stroke="${C.rd}" stroke-width="4.5" stroke-linecap="round"/>`],
   rights:  [C.grT, `<path d="M10 12 h28 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5z" fill="${C.gr}"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">?</text>`],
   records: [C.rdT, `<path d="M7 24 L24 9 L41 24z" fill="${C.rd}" stroke="${C.rd}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="23" width="24" height="17" rx="2" fill="#fff"/><rect x="22.3" y="26" width="3.4" height="8" rx="1.7" fill="${C.ink}"/><circle cx="24" cy="37" r="1.9" fill="${C.ink}"/>`],
-  community:[C.mi, `<circle cx="17" cy="18" r="6" fill="${C.sk}"/><path d="M8 38 a9 9 0 0 1 18 0z" fill="${C.rd}"/><circle cx="31" cy="20" r="6" fill="${C.skD}"/><path d="M22 38 a9 9 0 0 1 18 0z" fill="${C.ol}"/><path d="M29 7 l-3 -3 a2 2 0 0 1 3 -2 a2 2 0 0 1 3 2z" fill="${C.rd}"/>`],
+  community:[C.mi, `<circle cx="17" cy="18" r="6" fill="${C.pk}"/><path d="M8 38 a9 9 0 0 1 18 0z" fill="${C.rd}"/><circle cx="31" cy="20" r="6" fill="${C.bl}"/><path d="M22 38 a9 9 0 0 1 18 0z" fill="${C.ol}"/><path d="M29 7 l-3 -3 a2 2 0 0 1 3 -2 a2 2 0 0 1 3 2z" fill="${C.rd}"/>`],
   rent:    [C.grT, `<rect x="7" y="15" width="34" height="19" rx="4" fill="${C.gr}"/><circle cx="24" cy="24.5" r="6.5" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">$</text>`],
   due:     [C.rdT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.rd}"/><text x="24" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">1</text>`],
   dates:   [C.olT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.ol}"/><path d="M17 28 l5 5 l9 -9" stroke="${C.grD}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   deposit: [C.mi, `<ellipse cx="24" cy="27" rx="14" ry="11" fill="${C.rdL}"/><circle cx="36" cy="26" r="4.5" fill="${C.rd}"/><circle cx="20" cy="24" r="1.8" fill="${C.ink}"/><path d="M16 37 v4 M30 37 v4" stroke="${C.rdL}" stroke-width="4" stroke-linecap="round"/><path d="M12 18 l-3 -4 l6 1z" fill="${C.rdL}"/><circle cx="25" cy="11" r="5" fill="${C.ol}"/><rect x="21" y="16" width="8" height="2.4" rx="1.2" fill="${C.ink}"/>`],
-  you:     [C.grT, `<circle cx="19" cy="15" r="6" fill="${C.sk}"/><path d="M10 38 a9 11 0 0 1 18 0z" fill="${C.gr}"/><path d="M32 8 v24" stroke="${C.olD}" stroke-width="3" stroke-linecap="round"/><path d="M26 32 h12 l2 8 h-16z" fill="${C.ol}"/>`],
+  you:     [C.grT, `<circle cx="19" cy="15" r="6" fill="${C.pk}"/><path d="M10 38 a9 11 0 0 1 18 0z" fill="${C.gr}"/><path d="M32 8 v24" stroke="${C.olD}" stroke-width="3" stroke-linecap="round"/><path d="M26 32 h12 l2 8 h-16z" fill="${C.ol}"/>`],
   landlord:[C.olT, `<path d="M30 9 a9 9 0 0 0 -8 12 l-12 12 a3.5 3.5 0 0 0 5 5 l12 -12 a9 9 0 0 0 12 -8 l-5 4 l-5 -1 l-1 -5z" fill="${C.rd}"/>`],
   pets:    [C.mi, `<ellipse cx="24" cy="30" rx="9" ry="7.5" fill="${C.olD}"/><circle cx="14" cy="21" r="3.6" fill="${C.olD}"/><circle cx="20" cy="15" r="3.6" fill="${C.olD}"/><circle cx="28" cy="15" r="3.6" fill="${C.olD}"/><circle cx="34" cy="21" r="3.6" fill="${C.olD}"/>`],
   heat:    [C.rdT, `<path d="M24 7 q12 12 12 22 a12 12 0 0 1 -24 0 q0 -7 6 -12 q0 6 4 8 q-2 -10 2 -18z" fill="${C.rd}"/><path d="M24 26 q6 5 6 9 a6 6 0 0 1 -12 0 q0 -4 6 -9z" fill="${C.ol}"/>`],
@@ -825,14 +825,14 @@ const PAGES = {
     <div class="h1">Community</div>
     <p class="muted">Stories from renters near you · Mission District</p>
     <div class="chips" style="margin-top:12px"><button class="on" data-chip>Water leaks</button><button data-chip>My area</button><button data-chip>My landlord</button></div>
-    <div class="req" id="req"><div class="hd">${face({bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.skD})}Connection request</div>
+    <div class="req" id="req"><div class="hd">${face({bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.bl})}Connection request</div>
       <p>The renter from “Kitchen ceiling leak” agreed to talk. Share your first name and WhatsApp number?</p>
       <div class="act"><button class="btn-d" data-act="share">Share and connect</button><button class="btn-o" data-act="decline">Not now</button></div></div>
     <div class="h2">Stories</div>
     <div class="rows">
-      ${[[{bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.skD},'Kitchen ceiling leak — fixed in two weeks','2:10 · Translated from Spanish','I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'],
-         [{bg:C.grT,shirt:C.gr,hair:'long'},'Mold after a leak: what I documented','1:45 · In English','I took a photo every week and kept every text. That record got the mold cleaned.'],
-         [{bg:C.olT,shirt:C.ol,hair:'short',stache:true,skin:C.skL},'How I got a city inspection','3:02 · Translated from Cantonese','I called 311 and asked for a housing inspection. The inspector came in ten days.']]
+      ${[[{bg:C.rdT,shirt:C.rd,hair:'curly',skin:C.bl},'Kitchen ceiling leak — fixed in two weeks','2:10 · Translated from Spanish','I sent photos and a letter. Nothing happened, so I called the city’s housing inspectors. Fixed in two weeks.'],
+         [{bg:C.grT,shirt:C.gr,hair:'long',skin:C.pk},'Mold after a leak: what I documented','1:45 · In English','I took a photo every week and kept every text. That record got the mold cleaned.'],
+         [{bg:C.olT,shirt:C.ol,hair:'short',stache:true,skin:C.rd},'How I got a city inspection','3:02 · Translated from Cantonese','I called 311 and asked for a housing inspection. The inspector came in ten days.']]
         .map(r=>`<div class="irow" data-say="${r[3]}">${face(r[0])}<div class="tx"><div class="v" style="font-size:15.5px">${r[1]}</div><div class="s">${r[2]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
     </div>
     <div class="h2">Resources</div>
