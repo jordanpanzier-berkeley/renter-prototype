@@ -130,23 +130,6 @@ svg{display:block;flex:none}
 #sheet .pane{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 12px 30px;max-height:80%;overflow:auto}
 #sheet h3{font-size:13px;color:var(--g600);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px}
 
-/* ---------- Flyer ---------- */
-#flyer{background:#fff;padding:40px 30px 30px;overflow:auto}
-.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600}
-.brand .bi{width:30px;height:30px;border-radius:7px;background:var(--g900);color:#fff;display:grid;place-items:center}
-#flyer h2{font-size:38px;line-height:1.08;margin:44px 0 12px;letter-spacing:-.02em}
-#flyer .sub{color:var(--g600);font-size:16px;line-height:1.4}
-.sample{background:var(--g100);border-radius:14px;padding:12px;margin:34px 0 30px;display:flex;flex-direction:column;gap:8px}
-.sample div{font-size:14px;padding:8px 10px;border-radius:9px;max-width:85%;line-height:1.3}
-.sample .a{background:var(--g200);align-self:flex-end}
-.sample .b{background:#fff}
-.qr{display:flex;gap:16px;align-items:center;text-align:left;width:100%;border-radius:12px;padding:8px;margin:-8px}
-.qr:hover{background:var(--g50)}
-.qr b{font-size:20px;display:block;margin-bottom:4px}
-.qr span{font-size:14px;color:var(--g600);line-height:1.45}
-.qr .tap{display:inline-block;color:#fff!important;margin-top:8px;font-size:13px;font-weight:600;color:#fff;background:var(--g900);border-radius:14px;padding:4px 10px}
-#flyer small{display:block;color:var(--g600);font-size:13px;margin-top:36px}
-
 /* ---------- Web app (grayscale) ---------- */
 #web{background:var(--g50)}
 #web .status{background:#fff}
@@ -236,21 +219,6 @@ svg{display:block;flex:none}
 
   <div id="phone"><div id="screen">
 
-    <!-- 1.1 Flyer -->
-    <section id="flyer" class="view">
-      <div class="brand"><span class="bi"><i data-i="home" data-s="16"></i></span>Renter</div>
-      <h2>Your home.<br>Your rights.</h2>
-      <p class="sub">Questions about your rental?<br>Ask Renter on WhatsApp.</p>
-      <div class="sample">
-        <div class="a">My ceiling is leaking. What can I do?</div>
-        <div class="b">You have a right to repairs. I’ll help you, step by step.</div>
-      </div>
-      <button class="qr" id="scan">
-        <svg width="110" height="110" viewBox="0 0 29 29" shape-rendering="crispEdges" id="qrsvg"></svg>
-        <div><b>Scan to chat</b><span>Free<br>Any language<br>Talk or type</span><br><span class="tap">Tap to scan</span></div>
-      </button>
-      <small>Or text “Hi” to (415) 555-0142</small>
-    </section>
 
     <!-- WhatsApp chat -->
     <section id="chat" class="view">
@@ -770,8 +738,7 @@ function jumpChat(user, step, opts={}){
   go(step);
 }
 const JUMPS = [
-  ['1 · Onboarding', [['1.1','Flyer', ()=>{ resetChat(); show('flyer'); }],
-                      ['1.2','Start chat', ()=> startChat()],
+  ['1 · Onboarding', [['1.2','Start chat', ()=> startChat()],
                       ['1.3','Choose a start', ()=> jumpChat('English','start',{min:3})]]],
   ['2 · Lease', [['2.1','Upload lease', ()=> jumpChat('Create my private space','upload',{space:true, min:4})],
                  ['2.4','Explain lease', ()=> jumpChat('Understand my lease','lease_explain',{space:true, min:7})]]],
@@ -793,21 +760,8 @@ $('#menuBtn').onclick = () => $('#sheet').classList.add('on');
 $('#sheet').onclick = e => { if(e.target.id==='sheet') $('#sheet').classList.remove('on'); };
 document.addEventListener('click', e=>{ const t=e.target.closest('#chat [data-toast]'); if(t) toast(t.dataset.toast); });
 
-/* QR code (decorative) */
-(function(){
-  let s=''; const finder=(x,y)=>{ s+=`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`; };
-  finder(0,0); finder(22,0); finder(0,22);
-  let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
-  for(let y=0;y<29;y++) for(let x=0;x<29;x++){
-    if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20)) continue;
-    if(rnd()>.55) s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
-  }
-  $('#qrsvg').innerHTML = s;
-})();
-$('#scan').onclick = () => startChat();
 
-hydrate(); resetChat();
-show('flyer');
+hydrate(); startChat();
 </script>
 </body>
 </html>
