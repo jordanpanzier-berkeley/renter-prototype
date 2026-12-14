@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="anonymous">
 <script defer src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
 <style>
 :root{
   --wa-header:#008069; --wa-green:#25D366; --wa-action:#008069; --wa-bg:#EFEAE2;
@@ -138,62 +138,68 @@ svg{display:block;flex:none}
   --gr:#33ff7d; --grT:#d4ffe3; --grD:#0f9a43;
   --mi:#bfffe6; --miD:#4fd8a6;
   --ink:#16261d;
-  background:#fff;font-family:"Nunito",var(--font);color:var(--ink)}
+  background:#fff;font-family:"Outfit",var(--font);color:var(--ink)}
 #web .status{background:#fff}
-.bbar{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;background:#fff;border-bottom:2px solid var(--mi);flex:none}
+.bbar{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;background:#fff;flex:none}
 .bbar .ib{width:44px;height:44px;display:grid;place-items:center}
 .bbar .u{flex:1;line-height:1.25}
 .bbar .u b{font-size:16px;font-weight:800;display:block}
 .bbar .u span{font-size:13px;color:#5b6b62;display:flex;gap:3px;align-items:center}
 #page{flex:1;overflow-y:auto;padding:12px 16px 24px}
-.dock{display:flex;gap:8px;padding:12px 12px 28px;background:#fff;border-top:2px solid var(--mi);flex:none}
+.dock{display:flex;gap:8px;padding:12px 12px 28px;background:#fff;flex:none}
 .dock button{flex:1;min-height:50px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15.5px;font-weight:800}
 .btn-o{border:2.5px solid var(--ink)!important;background:#fff}
 .btn-d{background:var(--gr)!important;color:var(--ink)!important;box-shadow:0 3px 0 var(--grD)}
+.btn-k{border:2.5px solid var(--ink)!important;background:var(--ink)!important;color:#fff!important}
 .btn-d:active{transform:translateY(2px);box-shadow:0 1px 0 var(--grD)}
 .back{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800;min-height:44px;margin:-6px 0 0 -4px}
 .hero{display:block;width:100%;height:auto;margin:2px 0 14px}
 .h1{font-size:30px;font-weight:900;letter-spacing:-.01em;line-height:1.1;margin:2px 0 6px}
-.lead{font-size:16.5px;line-height:1.4}
 .muted{font-size:14px;color:#5b6b62}
 .listen{display:inline-flex;align-items:center;gap:8px;background:var(--mi);border-radius:26px;padding:5px 18px 5px 5px;min-height:46px;font-size:15.5px;font-weight:800;margin:12px 0 16px}
 .pb{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
 .pb.o{background:var(--gr);color:var(--ink)}
 .playing .pb{background:var(--rd);color:#fff}
-.attn{border-radius:24px;padding:16px;background:var(--rdT);margin-bottom:14px;display:grid;grid-template-columns:1fr 84px;gap:4px 10px;align-items:start}
-.attn .art{grid-row:1/4;grid-column:2;width:84px}
 .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.05em;padding:4px 9px;border-radius:12px;background:var(--rdD);color:#fff;text-transform:uppercase}
 .tag.ink{background:var(--ink)}
 .tag.o{background:#fff;color:var(--ink);border:1.5px dashed var(--ink)}
-.attn h3{font-size:20px;font-weight:900;margin:6px 0 2px;line-height:1.2}
-.attn .go{grid-column:1/3;width:100%;min-height:50px;border-radius:26px;margin-top:10px;font-weight:800;font-size:16px}
 .lang{display:flex;width:max-content;margin:0 0 10px auto;padding:2px;border-radius:26px;background:var(--mi)}
 .lang button{position:relative;min-height:28px;min-width:68px;padding:0 10px;border-radius:24px;font-size:13px;font-weight:800}
 .lang button:after{content:"";position:absolute;inset:-8px 0} /* 44px tap area */
 .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-.attn.mini{grid-template-columns:1fr 96px}
-.attn.mini .art{width:96px;grid-row:1/4}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .tile{box-shadow:0 3px 0 var(--sh);border-radius:22px;aspect-ratio:1;display:grid;place-items:center}
 .tile.red{background:var(--rd);--sh:var(--rdD);--paw:#fff} .tile.olive{background:var(--ol);--sh:#8f8a1c} .tile.green{background:var(--gr);--sh:var(--grD)} .tile.teal{background:var(--miD);--sh:#23906a}
+.hbs{display:grid;grid-template-columns:1.25fr 1fr;gap:14px 12px;margin-bottom:20px}
+.hb{position:relative;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 5px 0 var(--sh)}
+.hb:first-child{grid-row:1/3}
+.hb:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+.hb svg{display:block;width:100%;height:100%;border-radius:22px}
+.hb span{position:absolute;left:13px;top:10px;font-size:19px;line-height:1.1}
+.hb:first-child span{left:16px;top:14px;font-size:27px}
 .tile .pic{width:92%;height:auto}
 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sh)}
-.newlease{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:26px;font-weight:800;font-size:16px;margin:14px 0 18px}
+.newlease{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:26px;font-weight:800;font-size:16px;margin:14px 0 0;background:var(--mi)}
 .up{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:12px;font-size:17px;font-weight:800}
-.up .tile{width:170px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.picks .tile{margin-bottom:12px}
+.picks button:active .tile{transform:translateY(2px);box-shadow:0 1px 0 var(--sh)}
 .up .listen{margin:14px 0 0}
 .up .doc2{width:150px}.up .doc2 .pic{width:100%;height:auto}
 .up .bar{width:100%;height:16px;border-radius:8px;background:var(--mi);overflow:hidden}
 .up .bar i{display:block;height:100%;width:0;border-radius:8px;background:var(--grD);transition:width .3s}
 .law{background:var(--olT);border-radius:24px;padding:14px}
-.tile[aria-pressed=true]{outline:3.5px solid var(--ink);outline-offset:2px}
 .law .all{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:50px;border-radius:26px;margin-top:12px;font-weight:800;font-size:16px}
 .law .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .law .top .pic{width:64px;height:64px}
+.law .top .pic svg>circle:first-child{fill:#fff}
 .law h2{font-size:20px;font-weight:900;line-height:1.15}
 .lw{background:#fff;border-radius:18px;padding:10px 12px 0;margin-top:8px}
 .lw .r{display:flex;align-items:center;gap:12px}
 .lw b{flex:1;font-size:16.5px;font-weight:900;line-height:1.2}
+.lw .tx{flex:1;min-width:0}
+.lw .tx b{display:block}
+.lw .l{font-size:13px;color:#5b6b62;font-weight:700;margin-bottom:1px}
+.lw.one{padding-bottom:10px}
 .lw .say{width:44px;height:44px;display:grid;place-items:center;flex:none}
 .lw .more{display:flex;align-items:center;gap:4px;min-height:44px;margin-left:64px;padding-right:16px;font-size:14.5px;font-weight:800;color:var(--olD)}
 .lw .more svg{transform:rotate(90deg);transition:transform .15s}
@@ -206,39 +212,53 @@ svg{display:block;flex:none}
 .pic{width:52px;height:52px;flex:none;display:block}
 .pic svg{width:100%;height:100%}
 .sec{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--olD);margin:6px 0 8px}
-.rows{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.rows{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
 .irow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;background:#fff;border:2px solid var(--mi);width:100%;text-align:left}
 .irow .tx{flex:1;min-width:0}
 .irow .l{font-size:13px;color:#5b6b62;font-weight:700}
 .irow .v{font-size:17px;font-weight:900;margin:1px 0;line-height:1.25}
 .irow .s{font-size:12.5px;color:#5b6b62}
-.box{background:var(--grT);border-radius:22px;padding:16px;margin-bottom:14px}
-.box h4{font-size:17px;font-weight:900;margin-bottom:8px}
-.box ol{padding-left:20px;font-size:15.5px;line-height:1.45}
-.box ol li{margin-bottom:6px}
-.ai{border:2px dashed var(--ink);border-radius:20px;padding:12px 14px;margin-bottom:14px;background:#fff}
-.ai .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.edit{font-size:13.5px;font-weight:800;display:flex;gap:4px;align-items:center;min-height:36px}
-[contenteditable=true]{outline:2.5px solid var(--gr);outline-offset:3px;border-radius:6px;background:#fff}
-.tlhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px}
-.tlhead h3{font-size:22px;font-weight:900}
 .pill{border:2.5px solid var(--ink);border-radius:22px;min-height:42px;padding:0 14px;font-size:14.5px;font-weight:800;display:flex;gap:4px;align-items:center;background:#fff}
-.legend{font-size:12.5px;color:#5b6b62;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
-.legend span{display:flex;gap:5px;align-items:center}
-.dotf,.doth{width:10px;height:10px;border-radius:50%;background:var(--ink);display:inline-block;flex:none}
-.doth{background:#fff;border:2px solid var(--ink)}
-.tl{position:relative;padding-left:22px}
-.tl:before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:2.5px;border-radius:2px;background:var(--mi)}
-.ti{position:relative;margin-bottom:10px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 44px 12px 12px;display:flex;gap:10px}
-.ti.ai2{border:2px dashed #7d8b83}
-.ti .pic{width:44px;height:44px}
-.ti>.dotf,.ti>.doth{position:absolute;left:-22px;top:18px}
-.ti .d{font-size:12.5px;color:#5b6b62;font-weight:700}
-.ti .t{font-size:15.5px;font-weight:900;margin:1px 0 2px}
-.ti .b{font-size:14.5px;line-height:1.4}
-.ti .f{display:flex;gap:8px;align-items:center;font-size:12px;color:#5b6b62;margin-top:8px;flex-wrap:wrap}
-.ti .pen{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center}
-.ti .ph{width:120px;height:80px;border-radius:12px;margin-top:8px;overflow:hidden}
+/* My records */
+.only{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14.5px;font-weight:600}
+.only svg{flex:none}
+.tl{list-style:none;position:relative;margin-top:14px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:9px;top:24px;bottom:24px;width:3px;border-radius:2px;background:var(--mi)}
+.is{position:relative;margin:0 0 12px;background:var(--olT);scroll-margin-top:8px}
+.is>.r .pic svg>circle:first-child{fill:#fff}
+.is .l{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.dot{position:absolute;left:-28px;top:26px;width:21px;height:21px;border-radius:50%;background:var(--rd);border:4px solid #fff;display:grid;place-items:center}
+.done .dot{background:var(--grD);color:#fff;border:0}
+.tag.ok{background:var(--grT);color:#0a5c29}
+.is .row{display:flex;align-items:center;justify-content:space-between}
+.is .tx .l{flex-wrap:wrap;row-gap:3px;white-space:nowrap}
+.is .tag{letter-spacing:.02em;padding:4px 7px}
+.is .ed{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 8px;font-size:14.5px}
+.is .more[aria-expanded=true]{color:var(--olD)}
+.lw .ev{list-style:none;background:#fff;border-radius:14px;padding:12px 12px 2px;margin:0 -4px}
+.lw .ev li{position:relative;display:flex;gap:10px;margin:0;padding-bottom:14px}
+.ev li:not(:last-child):before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--mi)}
+.ev .ei{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mi);display:grid;place-items:center}
+.ev b{display:block;font-size:15px}
+.lw .ev p{font-size:14.5px;line-height:1.35;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.ph{width:120px;height:80px;border-radius:12px;margin-top:8px;overflow:hidden}
+.add{background:#fff;border-radius:14px;padding:12px;margin:0 0 10px}
+.note{display:block;width:100%;border:2.5px solid var(--mi);border-radius:16px;padding:10px 12px;font:inherit;font-size:16px;color:inherit;background:#fff;resize:none}
+.ttl{margin:10px 0 8px;font-weight:700}
+.memo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:26px;background:var(--mi);font-size:16px}
+.memo.on{background:var(--rdT)}
+.memo.on span{text-decoration:underline;text-underline-offset:3px}
+.rdot{width:12px;height:12px;border-radius:50%;background:var(--rd);animation:blink 1s infinite}
+.note:focus{outline:none;border-color:var(--ink)}
+.act2{display:flex;gap:8px;margin-top:10px}
+.act2 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:26px;font-size:15.5px}
+.act2 [aria-pressed=true]{background:var(--mi)}
+.link{display:block;min-height:44px;margin:4px auto -6px;padding:0 12px;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.btn-k:disabled{opacity:.4;cursor:default}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.types button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:20px;background:var(--olT);font-size:15px}
+.types .pic svg>circle:first-child{fill:#fff}
+.types [aria-pressed=true]{background:var(--mi);box-shadow:inset 0 0 0 3px var(--ink)}
 #page.full{display:flex;flex-direction:column;padding:8px 0 0}
 .full .in{padding:0 16px}
 .full .h1{font-size:26px;margin:0 0 2px}
@@ -250,7 +270,7 @@ svg{display:block;flex:none}
 .chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 5px;border-radius:24px;font-size:14.5px;font-weight:800;border:2.5px solid var(--mi);background:#fff}
 .chips [aria-pressed=true]{border-color:var(--ink);background:var(--mi)}
 .chips .pic{width:34px;height:34px}
-.mapwrap{position:relative;flex:1;min-height:290px;isolation:isolate;background:var(--olT)}
+.mapwrap{position:relative;flex:1;min-height:250px;isolation:isolate;background:var(--olT)}
 #map{position:absolute;inset:0;font-family:inherit}
 .nomap{padding:40px 16px;text-align:center;font-weight:800}
 .approx{position:absolute;top:10px;left:10px;z-index:3;background:#fff;border-radius:14px;padding:4px 10px;font-size:12.5px;font-weight:800;pointer-events:none}
@@ -264,6 +284,8 @@ svg{display:block;flex:none}
 .mpin .ck{display:none;position:absolute;right:-5px;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--rd);color:#fff;place-items:center}
 .mpin.picked .ck{display:grid}
 .mpin.me{display:grid;place-items:center;width:38px;height:38px;background:var(--rd);color:#fff;border:3px solid #fff;cursor:default}
+#veil{position:absolute;inset:0;z-index:4;width:100%;background:rgba(22,38,29,.6);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#veil.on{opacity:1;visibility:visible}
 #sheetC{position:absolute;left:10px;right:10px;bottom:26px;z-index:4;pointer-events:none}
 #sheetC>*{pointer-events:auto}
 #sheetC .grp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:0 auto;padding:0 22px;border-radius:26px;font-size:16px;font-weight:800}
@@ -288,6 +310,22 @@ svg{display:block;flex:none}
 .face{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none}
 .face svg{width:100%;height:100%}
 .toast{pointer-events:none;position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--g900);color:#fff;border-radius:20px;padding:10px 16px;font-size:14px;z-index:60;white-space:nowrap;animation:pop .2s}
+/* Every button has a solid drop shadow; only the sliders (.lang, .seg) stay flat */
+#web :is(.newlease,.memo,.listen,.pill,.btn-o,.btn-k,.types button,.chips button,button.irow){--e:var(--miD);box-shadow:0 4px 0 var(--e)}
+#web .types button{--e:#d3cf93}
+#web .memo.on{--e:#ff9d8f}
+#web .types [aria-pressed=true]{--e:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),0 4px 0 var(--e)}
+#web .chips [aria-pressed=true]{--e:var(--ink)}
+#web :is(.newlease,.memo,.listen,.pill,.btn-o,.btn-k,.types button,.chips button,button.irow):active{transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.types{gap:14px 10px;margin-bottom:18px}
+/* Mexico 68 shapes: echo lines, rounded display lettering */
+#web{font-synthesis:none}
+#web button,.bbar .u b,.h1,.h2,.law h2,.lw b,.irow .v,#sheetC .card b,.tag,.sec{font-family:"Righteous","Outfit",sans-serif!important;font-weight:400!important}
+#web #sheetC .st,.irow .s{font-family:"Outfit",sans-serif!important}
+.bbar .u b{font-size:19px}
+.h1{font-size:32px}.full .h1{font-size:28px}
+.tile{overflow:hidden}.tile .pic{width:78%}.tile .pic svg{overflow:visible}
+.tile.olive{--bg:#c4bf33;--ln:#d8d46c}.tile.green{--bg:#33ff7d;--ln:#8dffb6}.tile.teal{--bg:#4fd8a6;--ln:#8ae8c6}.tile.red{--bg:#ff3319;--ln:#ff7562}
 </style>
 </head>
 <body>
@@ -340,7 +378,7 @@ svg{display:block;flex:none}
       <div id="page"></div>
       <div class="dock">
         <button class="btn-o" data-act="wa"><i data-i="chat" data-s="18"></i>WhatsApp</button>
-        <button class="btn-d" data-act="voice"><i data-i="mic" data-s="18"></i>Ask by voice</button>
+        <button class="btn-k" data-act="voice"><i data-i="mic" data-s="18"></i>Ask by voice</button>
       </div>
     </section>
 
@@ -526,7 +564,7 @@ const S = {
   /* ---- Workflow 3 ---- */
   problem: { bot:[T('Tell me what’s happening in your home.')], listenLabel:'Listen to this message',
     expect:{type:'voice', next:'heard', hint:'Record voice note', transcript:'My ceiling has been leaking for two weeks, and my landlord hasn’t fixed it.', secs:9} },
-  heard: { bot:[T('I heard: your ceiling has leaked for two weeks and your landlord hasn’t fixed it. Should I save this as a case?')],
+  heard: { bot:[T('I heard: your ceiling has leaked for two weeks and your landlord hasn’t fixed it. Should I save this as a record?')],
     opts:[['Yes, save it', ()=> st.space ? 'photo_ask' : (st.space=true, 'photo_ask')],['Fix what you heard','fix'],['Don’t save','nosave_case']] },
   fix: { bot:[T('What should I change?')], expect:{type:'any', next:'heard', hint:'Type or say it'} },
   nosave_case: { bot:[T('Okay — nothing is saved. You can still ask me anything about it.')], listen:false, then:'options' },
@@ -541,13 +579,13 @@ const S = {
     expect:{type:'voice', next:'told_phone_ok', hint:'Record voice note', transcript:'I called Mark on November 20th. He said he was busy and would get back to me.', secs:8} },
   told_phone_ok: { bot:[T('Noted: Nov 20 — phone call with Mark. He said he was busy and would get back to you. Is that right?')], opts:[['Yes','options'],['Fix it','told_phone']] },
   told_not: { bot:[T('Writing it down matters: a dated message is proof you asked. I can help you write one.')], listen:false, then:'options' },
-  options: { bot:[T('Your case is ready: 2 weeks, 1 photo, 2 contacts with your landlord.'),
+  options: { bot:[T('Your record is ready: 2 weeks, 1 photo, 2 contacts with your landlord.'),
       {t:'rights', text:'Your landlord must keep your home livable — that includes a ceiling that doesn’t leak — and repair it in a reasonable time.', src:'California Civil Code §1941.1'},
       T('What would you like to do next?')],
-    opts:[['Understand my rights','rights_more'],['Help contact my landlord','draft'],['View my case','view_case']] },
+    opts:[['Understand my rights','rights_more'],['Help contact my landlord','draft'],['View my record','view_case']] },
   rights_more: { bot:[{t:'rights', text:'If a repair isn’t made in a reasonable time — usually 30 days — you can ask the city for a free housing inspection.', src:'San Francisco Housing Code · sf.gov'},
       T('This is information, not legal advice. Want free help from a local tenant organization?')],
-    opts:[['Yes, connect me','legal'],['Help contact my landlord','draft'],['View my case','view_case']], listenLabel:'Listen to this explanation' },
+    opts:[['Yes, connect me','legal'],['Help contact my landlord','draft'],['View my record','view_case']], listenLabel:'Listen to this explanation' },
   legal: { bot:[{t:'link', text:'Free tenant counseling — in many languages.', label:'Open resource', page:'home', anchor:'resources'}]
     , listen:false, then:'menu' },
   draft: { bot:[T('Here’s a draft you can send yourself:'),
@@ -555,14 +593,12 @@ const S = {
       T('Copy it and send it to Mark. I never contact your landlord.')],
     opts:[['Done, I sent it','sent'],['Change something','fix_draft']] },
   fix_draft: { bot:[T('What should I change?')], expect:{type:'any', next:'draft', hint:'Type or say it'} },
-  sent: { bot:[T('Great — I added it to your case timeline.')], listen:false, then:'view_case_msg' },
+  sent: { bot:[T('Great — I added it to your record.')], listen:false, then:'view_case_msg' },
   view_case: { bot:[], listen:false, then:'view_case_msg' },
-  view_case_msg: { bot:[T('Your case is saved as a timeline: when it started, your photo, messages with your landlord, status, and next steps.\n\nYou can fix anything that’s wrong or add more evidence anytime.'),
-      {t:'link', text:'Water leak — bedroom ceiling\nStatus: waiting for repair', label:'View my case', page:'case'},
+  view_case_msg: { bot:[T('Your record is saved as a timeline: when it started, your photo, messages with your landlord, status, and next steps.\n\nYou can fix anything that’s wrong or add more evidence anytime.'),
+      {t:'link', text:'Water leak — bedroom ceiling\nNot fixed', label:'View my record', page:'records', anchor:'i-leak'},
       T('Other renters have dealt with leaks — want to hear how?')],
     opts:[['Yes, show me','comm'],['Not now','menu']], listenLabel:'Listen to this message' },
-  add_evidence: { bot:[T('Send a photo or forward a message. I’ll add it to your case.')], listen:false, expect:{type:'photo', next:'evidence_ok', hint:'Take photo', caption:'Ceiling, today'} },
-  evidence_ok: { bot:[{t:'link', text:'Added to your case.', label:'View my case', page:'case'}], listen:false, then:'menu' },
 
   /* ---- Workflow 4 ---- */
   comm: { bot:[T('Other renters share what happened to them and what helped. Every story is anonymous.'),
@@ -682,11 +718,12 @@ $('#recCancel').onclick = () => endRec(false);
 $('#attachBtn').onclick = () => { if(!fulfil('doc') ) { if(st.cur?.expect?.type==='forward') fulfil('forward'); else toast('Nothing to attach here'); } };
 $('#camBtn').onclick = () => { if(!fulfil('photo')) toast('No photo needed now'); };
 
-/* ================= Art (flat, rounded, friendly) ================= */
+/* ================= Art (Mexico 68: flat color, echo lines) ================= */
 const C = { w:'#fff', ol:'#c4bf33', olT:'#f3f1cf', olD:'#6e6a10', rd:'#ff3319', rdT:'#ffe0da', rdD:'#c4220c', rdL:'#ff9d8f',
   gr:'#33ff7d', grT:'#d4ffe3', grD:'#0f9a43', mi:'#bfffe6', miD:'#4fd8a6', ink:'#16261d',
   pk:'#ff9d8f', bl:'#4fd8a6', gray:'#e4f2ec' };
 
+const ECHO = { [C.rd]:[C.rdL,'#fff'], [C.gr]:[C.rd,'#fff'], [C.ol]:[C.rd,'#fff'], [C.miD]:[C.gr,'#fff'] };
 function person(o){
   const {x=0,y=0,s=1,skin=C.pk,shirt=C.gr,pants=C.ink,hair='short',hc=C.ink,glasses=false,stache=false,arms='down',legs=true,flip=false,blush=true} = o;
   const sl = (d) => `<path d="${d}" stroke="${shirt}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
@@ -704,6 +741,8 @@ function person(o){
     phone:[`M-25 -26 q-12 18 -9 40`,[-34,16],`M25 -26 q16 2 14 -30`,[38,-58]],
   }[arms];
   g += `<path d="M-29 18 v-32 a29 29 0 0 1 58 0 v32z" fill="${shirt}"/>`;
+  const e = ECHO[shirt] || [C.ol,'#fff'];
+  g += `<path d="M-20 18 v-30 a20 20 0 0 1 40 0 v30" stroke="${e[0]}" stroke-width="4" fill="none"/><path d="M-12 18 v-29 a12 12 0 0 1 24 0 v29" stroke="${e[1]}" stroke-width="4" fill="none"/><path d="M-4 18 v-28 a4 4 0 0 1 8 0 v28z" fill="${e[0]}"/>`;
   if(arms!=='cheeks') g += sl(A[0]) + sl(A[2]);
   g += `<circle cx="-22" cy="-60" r="5.5" fill="${skin}"/><circle cx="22" cy="-60" r="5.5" fill="${skin}"/><circle cx="0" cy="-62" r="23" fill="${skin}"/>`;
   if(hair==='short') g += `<path d="M-23.5 -62 a23.5 23.5 0 0 1 47 0 q-6 -9 -16 -9 q-14 1 -31 9z" fill="${hc}"/>`;
@@ -727,20 +766,6 @@ const burst = (x,y,c=C.ol) => `<g transform="translate(${x} ${y})" stroke="${c}"
 const spark = (x,y,r=6,c=C.ol) => `<path transform="translate(${x} ${y})" d="M0 ${-r} Q1.5 -1.5 ${r} 0 Q1.5 1.5 0 ${r} Q-1.5 1.5 ${-r} 0 Q-1.5 -1.5 0 ${-r}z" fill="${c}"/>`;
 
 const ART = {
-  case: () => svg('0 0 340 180', `
-    <rect width="340" height="180" rx="28" fill="${C.rdT}"/>
-    <path d="M0 28 a28 28 0 0 1 28 -28 h284 a28 28 0 0 1 28 28 v14 h-340z" fill="${C.olT}"/>
-    <path d="M150 42 l8 10 l-6 8 l9 9" stroke="${C.ink}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    ${[[160,80,1],[166,112,.8],[156,138,.65]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -14 q11 14 11 22 a11 11 0 0 1 -22 0 q0 -8 11 -22z" fill="${C.miD}"/>`).join('')}
-    <path d="M138 150 h50 l-6 26 h-38z" fill="${C.rd}"/><rect x="134" y="146" width="58" height="8" rx="4" fill="${C.rdD}"/>
-    ${person({x:72,y:116,s:.6,shirt:C.ol,pants:C.grD,hair:'short',stache:true,arms:'cheeks',skin:C.gr})}
-    ${person({x:262,y:116,s:.6,shirt:C.rd,hair:'long',arms:'phone',flip:true,skin:C.bl})}
-    <rect x="227" y="68" width="16" height="26" rx="4" fill="${C.ink}" transform="rotate(-12 235 81)"/>
-    ${burst(104,70,C.rd)}${spark(310,70,7,C.ol)}`),
-  leak: () => svg('0 0 80 80', `<circle cx="40" cy="40" r="40" fill="#fff"/>
-    <rect x="8" y="10" width="64" height="10" rx="5" fill="${C.ink}" opacity=".15"/>
-    <path d="M40 24 q14 17 14 27 a14 14 0 0 1 -28 0 q0 -10 14 -27z" fill="${C.miD}"/><circle cx="35" cy="51" r="4" fill="#fff"/>
-    <path d="M22 66 h36 l-4 10 h-28z" fill="${C.rd}"/>`, 'art'),
   photo: () => svg('0 0 120 80', `<rect width="120" height="80" fill="${C.mi}"/><rect width="120" height="16" fill="${C.olT}"/>
     <path d="M58 16 l4 6 l-4 5" stroke="${C.ink}" stroke-width="2" fill="none"/><path d="M60 34 q8 10 8 15 a8 8 0 0 1 -16 0 q0 -5 8 -15z" fill="${C.miD}"/>
     <path d="M0 64 h120 v16 h-120z" fill="${C.olT}"/>`, ''),
@@ -750,11 +775,11 @@ const face = (o) => `<span class="face">${svg('-40 -98 80 80', `<rect x="-40" y=
 /* Pictograms, after the storyboard: lease, rights, home problems … */
 const P = {
   lease:   [C.olT, `<rect x="13" y="8" width="21" height="29" rx="3" fill="#fff"/><path d="M28 8 l6 6 h-6z" fill="${C.ol}"/><path d="M17 17h11M17 22h13M17 27h8" stroke="${C.ol}" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="${C.mi}" stroke="${C.ink}" stroke-width="3"/><path d="M37 37 l5 5" stroke="${C.rd}" stroke-width="4.5" stroke-linecap="round"/>`],
-  rights:  [C.grT, `<path d="M10 12 h28 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5z" fill="${C.gr}"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">?</text>`],
+  rights:  [C.grT, `<path d="M10 12 h28 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5z" fill="${C.gr}"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="${C.ink}" font-family="Righteous,sans-serif">?</text>`],
   records: [C.rdT, `<path d="M7 24 L24 9 L41 24z" fill="${C.rd}" stroke="${C.rd}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="23" width="24" height="17" rx="2" fill="#fff"/><rect x="22.3" y="26" width="3.4" height="8" rx="1.7" fill="${C.ink}"/><circle cx="24" cy="37" r="1.9" fill="${C.ink}"/>`],
-  community:[C.mi, `<circle cx="17" cy="18" r="6" fill="${C.pk}"/><path d="M8 38 a9 9 0 0 1 18 0z" fill="${C.rd}"/><circle cx="31" cy="20" r="6" fill="${C.mi}"/><path d="M22 38 a9 9 0 0 1 18 0z" fill="${C.ol}"/><path d="M29 7 l-3 -3 a2 2 0 0 1 3 -2 a2 2 0 0 1 3 2z" fill="${C.rd}"/>`],
-  rent:    [C.grT, `<rect x="7" y="15" width="34" height="19" rx="4" fill="${C.gr}"/><circle cx="24" cy="24.5" r="6.5" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">$</text>`],
-  due:     [C.rdT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.rd}"/><text x="24" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="${C.ink}" font-family="Nunito,sans-serif">1</text>`],
+  community:[C.mi, `<g transform="translate(4 5) scale(.83)"><path d="M5 21 l12.5 -4 v23 l-12.5 4z M30.5 21 l12.5 -4 v23 l-12.5 4z" fill="#fff"/><path d="M17.5 17 l13 4 v23 l-13 -4z" fill="${C.olT}"/><path d="M5 37 l12.5 -4 l13 5 l12.5 -4" stroke="${C.ol}" stroke-width="2.6" fill="none" stroke-linejoin="round"/><g transform="translate(14 37)"><path d="M0 0 q-9 -9 -9 -16 a9 9 0 0 1 18 0 q0 7 -9 16z" fill="${C.rd}"/><circle cy="-16" r="6.3" fill="${C.mi}"/><circle cx="-2.2" cy="-17.2" r="1.1" fill="${C.ink}"/><circle cx="2.2" cy="-17.2" r="1.1" fill="${C.ink}"/><path d="M-2.6 -14.2 q2.6 2.6 5.2 0" stroke="${C.ink}" stroke-width="1.2" fill="none" stroke-linecap="round"/></g><g transform="translate(34 39)"><path d="M0 0 q-9 -9 -9 -16 a9 9 0 0 1 18 0 q0 7 -9 16z" fill="${C.ink}"/><circle cy="-16" r="6.3" fill="${C.pk}"/><circle cx="-2.2" cy="-17.2" r="1.1" fill="${C.ink}"/><circle cx="2.2" cy="-17.2" r="1.1" fill="${C.ink}"/><path d="M-2.6 -14.2 q2.6 2.6 5.2 0" stroke="${C.ink}" stroke-width="1.2" fill="none" stroke-linecap="round"/></g><rect x="6" y="-1" width="17" height="11" rx="5" fill="${C.w}"/><path d="M11 8 l2 6 l5 -5z" fill="${C.w}"/><circle cx="10.5" cy="4.5" r="1.35" fill="${C.ink}"/><circle cx="14.5" cy="4.5" r="1.35" fill="${C.ink}"/><circle cx="18.5" cy="4.5" r="1.35" fill="${C.ink}"/><rect x="26" y="2" width="17" height="11" rx="5" fill="${C.gr}"/><path d="M33 11 l3 5 l3 -6z" fill="${C.gr}"/><circle cx="30.5" cy="7.5" r="1.35" fill="${C.ink}"/><circle cx="34.5" cy="7.5" r="1.35" fill="${C.ink}"/><circle cx="38.5" cy="7.5" r="1.35" fill="${C.ink}"/></g>`],
+  rent:    [C.grT, `<rect x="7" y="15" width="34" height="19" rx="4" fill="${C.gr}"/><circle cx="24" cy="24.5" r="6.5" fill="#fff"/><text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="${C.ink}" font-family="Righteous,sans-serif">$</text>`],
+  due:     [C.rdT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.rd}"/><text x="24" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="${C.ink}" font-family="Righteous,sans-serif">1</text>`],
   dates:   [C.olT, `<rect x="11" y="11" width="26" height="27" rx="5" fill="#fff"/><path d="M11 16 a5 5 0 0 1 5 -5 h16 a5 5 0 0 1 5 5 v3 h-26z" fill="${C.ol}"/><path d="M17 28 l5 5 l9 -9" stroke="${C.grD}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   deposit: [C.mi, `<ellipse cx="24" cy="27" rx="14" ry="11" fill="${C.rdL}"/><circle cx="36" cy="26" r="4.5" fill="${C.rd}"/><circle cx="20" cy="24" r="1.8" fill="${C.ink}"/><path d="M16 37 v4 M30 37 v4" stroke="${C.rdL}" stroke-width="4" stroke-linecap="round"/><path d="M12 18 l-3 -4 l6 1z" fill="${C.rdL}"/><circle cx="25" cy="11" r="5" fill="${C.ol}"/><rect x="21" y="16" width="8" height="2.4" rx="1.2" fill="${C.ink}"/>`],
   you:     [C.grT, `<circle cx="19" cy="15" r="6" fill="${C.pk}"/><path d="M10 38 a9 11 0 0 1 18 0z" fill="${C.gr}"/><path d="M32 8 v24" stroke="${C.olD}" stroke-width="3" stroke-linecap="round"/><path d="M26 32 h12 l2 8 h-16z" fill="${C.ol}"/>`],
@@ -769,7 +794,7 @@ const P = {
   camera:  [C.rdT, `<path d="M9 17 h7 l3 -5 h10 l3 5 h7 a2 2 0 0 1 2 2 v16 a2 2 0 0 1 -2 2 h-30 a2 2 0 0 1 -2 -2 v-16 a2 2 0 0 1 2 -2z" fill="${C.rd}"/><circle cx="24" cy="26" r="7" fill="#fff"/><circle cx="24" cy="26" r="3.5" fill="${C.ink}"/>`],
   city:    [C.mi, `<rect x="10" y="16" width="14" height="24" rx="2" fill="${C.ol}"/><rect x="24" y="9" width="15" height="31" rx="2" fill="${C.miD}"/><path d="M14 21h6M14 27h6M14 33h6M28 15h7M28 21h7M28 27h7M28 33h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`],
   legal:   [C.grT, `<path d="M24 9 v29 M15 38 h18 M10 15 h28" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><path d="M5 26 l5 -11 l5 11z M33 26 l5 -11 l5 11z" fill="none" stroke="${C.ink}" stroke-width="1.6"/><path d="M4 26 a6 5 0 0 0 12 0z M32 26 a6 5 0 0 0 12 0z" fill="${C.gr}"/>`],
-  eye:     ['#fff', `<path d="M5 24 q19 -24 38 0 q-19 24 -38 0z" fill="#fff"/><circle cx="24" cy="24" r="8" fill="${C.ol}"/><circle cx="24" cy="24" r="4" fill="${C.ink}"/><path d="M10 39 L38 9" stroke="${C.rd}" stroke-width="5" stroke-linecap="round"/>`],
+  eye:     ['#fff', `<path d="M7 24 q17 -23 34 0 q-17 23 -34 0z" fill="${C.miD}"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="4" fill="${C.ink}"/><path d="M10 39 L38 9" stroke="${C.rd}" stroke-width="5" stroke-linecap="round"/>`],
   door:    [C.rdT, `<rect x="9" y="7" width="22" height="34" rx="3" fill="#fff"/><path d="M13 11 l14 4 v26 l-14 -4z" fill="${C.rd}"/><circle cx="23.5" cy="27" r="1.8" fill="#fff"/><path d="M33 25 h9 M38.5 20.5 l4.5 4.5 l-4.5 4.5" stroke="${C.ink}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
   fair:    [C.mi, `<circle cx="11" cy="17" r="6" fill="${C.pk}"/><path d="M2 36 a9 10 0 0 1 18 0z" fill="${C.rd}"/><circle cx="37" cy="17" r="6" fill="${C.gr}"/><path d="M28 36 a9 10 0 0 1 18 0z" fill="${C.ol}"/><path d="M20.5 20h7M20.5 26h7" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`],
   shield:  [C.grT, `<path d="M24 7 l14 5 v11 q0 12 -14 18 q-14 -6 -14 -18 v-11z" fill="${C.gr}"/><path d="M17.5 24 l5 5 l9 -10" stroke="${C.ink}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
@@ -778,14 +803,40 @@ const P = {
   upload:  [C.grT, `<rect x="12" y="6" width="24" height="35" rx="3.5" fill="#fff"/><path d="M28.5 6 l7.5 7.5 h-7.5z" fill="${C.ol}"/><path d="M24 32 v-13 M18 24.5 l6 -6 l6 6" stroke="${C.rd}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 36.5h14" stroke="${C.ink}" stroke-width="3.2" stroke-linecap="round"/>`],
   bug:     [C.olT, `<path d="M13 18 l-5 -4 M11 26 h-7 M13 33 l-5 5 M35 18 l5 -4 M37 26 h7 M35 33 l5 5 M20 11 l-3 -5 M28 11 l3 -5" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="14" r="6" fill="${C.ink}"/><ellipse cx="24" cy="27" rx="11" ry="13" fill="${C.rd}"/><path d="M24 15 v25" stroke="${C.ink}" stroke-width="2.6"/><circle cx="19" cy="24" r="2" fill="${C.ink}"/><circle cx="29" cy="24" r="2" fill="${C.ink}"/><circle cx="19" cy="32" r="2" fill="${C.ink}"/><circle cx="29" cy="32" r="2" fill="${C.ink}"/>`],
   law:     ['#fff', `<g transform="rotate(-38 22 20)"><rect x="20" y="17" width="26" height="5.5" rx="2.7" fill="${C.ink}"/><rect x="11" y="9" width="12" height="21" rx="2" fill="${C.ol}"/><rect x="9" y="7" width="16" height="5.5" rx="2.5" fill="${C.olD}"/><rect x="9" y="26.5" width="16" height="5.5" rx="2.5" fill="${C.olD}"/></g><rect x="9" y="36" width="22" height="5" rx="2.5" fill="${C.ink}"/>`],
-  pdf:     [C.rdT, `<rect x="13" y="8" width="22" height="31" rx="3" fill="#fff"/><path d="M29 8 l6 6 h-6z" fill="${C.rd}"/><rect x="9" y="22" width="22" height="11" rx="3" fill="${C.rd}"/><text x="20" y="30.5" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">PDF</text>`],
+  pdf:     [C.rdT, `<rect x="13" y="8" width="22" height="31" rx="3" fill="#fff"/><path d="M29 8 l6 6 h-6z" fill="${C.rd}"/><rect x="9" y="22" width="22" height="11" rx="3" fill="${C.rd}"/><text x="20" y="30.5" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-family="Righteous,sans-serif">PDF</text>`],
 };
-const pic = (n, bare) => `<span class="pic">${svg('0 0 48 48', (bare ? '' : `<circle cx="24" cy="24" r="24" fill="${P[n][0]}"/>`) + P[n][1], '')}</span>`;
+/* echo lines: the shape's outline repeated outward, like the Mexico 68 lettering */
+function echo(inner, n, step, color, under, thick=.45){
+  const t = document.createElement('template'); let out = '';
+  for(let i=n;i>=1;i--) for(const [c,d] of [[color, step*i+step*thick],[under, step*i]]){
+    t.innerHTML = `<svg>${inner}</svg>`;
+    for(const el of t.content.querySelectorAll('rect,circle,ellipse,path,text')){
+      let k = 1, sk = null, sw = null, f = null;
+      for(let p=el; p && p.tagName!=='svg'; p=p.parentNode){ const m = /scale\((-?[\d.]+)/.exec(p.getAttribute('transform')||''); if(m) k *= Math.abs(m[1]);
+        sk ??= p.getAttribute('stroke'); sw ??= p.getAttribute('stroke-width'); f ??= p.getAttribute('fill'); }
+      const line = f==='none';
+      el.setAttribute('fill', line?'none':c); el.setAttribute('stroke', c); el.setAttribute('stroke-width', ((sk?+(sw||1):0) + 2*d/k).toFixed(2));
+      el.setAttribute('stroke-linejoin','round'); el.setAttribute('stroke-linecap','round'); el.removeAttribute('opacity');
+    }
+    out += t.content.firstChild.innerHTML;
+  }
+  return `<g class="echo">${out}</g>`;
+}
+const pic = (n, bare) => `<span class="pic">${svg('0 0 48 48', bare ? echo(P[n][1],7,3.4,'var(--ln)','var(--bg)') + P[n][1] : `<circle cx="24" cy="24" r="24" fill="${P[n][0]}"/>` + P[n][1], '')}</span>`;
+
+/* Home buttons: [page, title, picture, background, lines, edge, width, height, x, y, scale, line gap] */
+const HOME_BTNS = [
+  ['records','Records',P.records[1].replaceAll(C.rd,C.miD),'#ff7562',C.rd,'#a81c08',182,218,27,60,2.67,7.5],
+  ['lease','Lease',P.lease[1],C.ol,'#dedb80','#8f8a1c',146,103,70,27,1.5,6],
+  ['community','Community',P.community[1],C.miD,'#9becd0','#23906a',146,103,70,29,1.48,6]
+];
+const homeBtn = ([go,name,art,bg,ln,sh,w,h,x,y,k,gap]) => { const i = `<g transform="translate(${x} ${y}) scale(${k})">${art}</g>`;
+  return `<button class="hb" data-go="${go}" style="--bg:${bg};--sh:${sh}"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${echo(i,26,gap,ln,bg,.2)}${i}</svg><span>${name}</span></button>`; };
 
 /* [pictogram, title, source, spoken, details] */
 const LAWS = [
   ['deposit','Deposit back in 21 days','CA Civil Code §1950.5','Your deposit must be returned within 21 days of moving out.',
-    ['Any money kept needs a written list of why.','They can’t charge for normal wear.','Take photos when you move in and out.']],
+    ['If they keep any money, they must say why in writing.','They can’t charge for normal wear, like faded paint.','Take photos when you move in and out.']],
   ['heat','Heat and water must work','CA Civil Code §1941.1','Your landlord must keep heat, water and the building in working order, and repair problems in a reasonable time.',
     ['Leaks, pests and broken locks count too.','Ask for repairs in writing.','Most repairs should take under 30 days. Urgent ones, sooner.']],
   ['bell','24-hour notice to enter','CA Civil Code §1954','Your landlord must give 24-hour written notice before entering.',
@@ -795,37 +846,48 @@ const LAWS = [
 const TOPICS = [
   ['rent','Money',[LAWS[0],
     ['rent','Deposits have a limit','CA Civil Code §1950.5','Your deposit can usually be one month of rent at most.',
-      ['Some small landlords can ask for two.','Pet and cleaning deposits count too.']],
+      ['Some small landlords can ask for 2 months.','Pet and cleaning deposits count too.']],
     ['up','Rent increases have a limit','CA Civil Code §1947.12','For most homes, rent can only go up by a limited amount each year.',
-      ['The state limit is never over 10% a year.','San Francisco rent control can be lower.','You must get written notice first.']]]],
+      ['The state limit is never over 10% a year.','San Francisco’s limit can be lower.','You must get written notice first.']]]],
   ['landlord','Repairs',[LAWS[1],
     ['shield','You can ask for repairs safely','CA Civil Code §1942.5','Your landlord can’t punish you for asking for repairs.',
       ['No eviction or rent increase as payback.','Keep a copy of what you asked for.']]]],
   ['eye','Privacy',[LAWS[2],
     ['shield','Your immigration status is private','CA Civil Code §1940.3','Your landlord can’t ask about your immigration status.',
-      ['They can’t threaten to report you.','You have rights with any status.']]]],
+      ['They can’t threaten to report you.','You have these rights no matter your status.']]]],
   ['door','Eviction',[
     ['lock','No lockouts','CA Civil Code §789.3','Your landlord can’t lock you out to make you leave.',
       ['They can’t cut off power or water.','They can’t take your things.']],
     ['law','Only a court can evict you','CA Code of Civil Procedure §1161','Your landlord must go to court to evict you.',
       ['A notice doesn’t mean you must leave that day.','Got court papers? Get help right away.']],
-    ['lease','They need a good reason','CA Civil Code §1946.2','In most homes, after one year, your landlord needs a legal reason to evict you.',
+    ['lease','They need a legal reason to evict you','CA Civil Code §1946.2','In most homes, after one year, your landlord needs a legal reason to evict you.',
       ['The reason must be in writing.','San Francisco may protect you sooner.']]]],
   ['pets','Animals',[
     ['pets','Support animals are allowed','CA fair housing law','Service and support animals are allowed, even if your lease says no pets.',
       ['You may need a letter for a support animal.']],
-    ['rent','No pet fees for them','CA fair housing law','Your landlord can’t charge pet rent or a pet deposit for a service or support animal.',
+    ['rent','No pet fees for support animals','CA fair housing law','Your landlord can’t charge pet rent or a pet deposit for a service or support animal.',
       ['You still pay for any damage.']]]],
-  ['fair','Fair treatment',[
+  ['fair','Fairness',[
     ['fair','Landlords must treat all fairly','CA Government Code §12955','Landlords can’t treat you worse for who you are.',
       ['This includes race, religion, gender, disability and having kids.','It covers renting, repairs and eviction.']],
-    ['records','Section 8 is welcome','CA Government Code §12955','Landlords can’t turn you down for using a housing voucher.',
-      ['Ads can’t say “No Section 8”.']]]]
+    ['records','They can’t reject housing vouchers','CA Government Code §12955','Landlords can’t turn you down for using a housing voucher, like Section 8.',
+      ['Vouchers, like Section 8, are government help with rent.','Ads can’t say “No Section 8”.']]]]
 ];
-const TOPIC_COLORS = ['red','olive','green','olive','red','teal'];
-const lawCard = l => `<div class="lw"><div class="r">${pic(l[0])}<b>${l[1]}</b><button class="say" data-say="${l[3]}" aria-label="Listen: ${l[1]}"><span class="pb o">${ic('play',14)}</span></button></div>
+const card = (p,label,title,say,details,src) => `<div class="lw"><div class="r">${pic(p)}<div class="tx">${label?`<div class="l">${label}</div>`:''}<b>${title}</b></div><button class="say" data-say="${say}" aria-label="Listen: ${label||title}"><span class="pb o">${ic('play',14)}</span></button></div>
         <button class="more" data-more aria-expanded="false"><span>See more</span>${ic('chevR',15)}</button>
-        <div class="det" hidden><ul>${l[4].map(d=>`<li>${d}</li>`).join('')}</ul><p>${l[2]}</p></div></div>`;
+        <div class="det" hidden><ul>${details.map(d=>`<li>${d}</li>`).join('')}</ul>${src?`<p>${src}</p>`:''}</div></div>`;
+const lawCard = l => card(l[0],'',l[1],l[3],l[4],l[2]);
+/* My lease page: [pictogram, label, value, details] */
+const LEASE = [
+  ['owner','Landlord','Mission Home Rentals',['They manage your home.','Send repair requests to them in writing.']],
+  ['rent','Monthly rent','$1,850',['Keep proof of every payment.','You must get written notice before it goes up.']],
+  ['due','Payment due','1st of each month',['Next payment: Dec 1.','Can’t pay on time? Tell your landlord early, in writing.']],
+  ['dates','Lease dates','Nov 16, 2026 – Nov 15, 2027',['This is a one-year lease.','If you leave early, you may still owe rent.']],
+  ['deposit','Security deposit','$1,850',['It can cover damage or unpaid rent.','You get it back within 21 days of moving out.','They must explain any money they keep.']],
+  ['pets','Pets','Not allowed',['Support animals are still allowed.','Want a pet? Ask your landlord first.']],
+  ['you','Your job','Pay rent on time, keep it clean, report repairs in writing',['Report leaks and damage right away.','Text or email, so you have proof.']],
+  ['landlord','Landlord’s job','Repairs, heat, water and building safety',['They must fix problems in a reasonable time.','They must give 24-hour notice before entering.']]
+];
 const topicPanel = i => `<div class="top">${pic(TOPICS[i][0])}<h2>${TOPICS[i][1]}</h2></div>${TOPICS[i][2].map(lawCard).join('')}`;
 
 /* ================= Web app ================= */
@@ -833,72 +895,155 @@ let lang = 'en'; /* toggle only: Spanish pages aren't built */
 const PAGES = {
   home: { url:'homi.app/home', html:()=>`
     <div class="lang" role="group" aria-label="Language">${[['en','English'],['es','Español']].map(([c,n])=>`<button data-lang="${c}" lang="${c}" aria-pressed="${lang===c}">${n}</button>`).join('')}</div>
-    <div class="attn mini"><div><span class="tag">Needs attention</span></div>${ART.leak()}
-      <h3>Bedroom leak</h3>
-      <p class="muted">Waiting for repair</p>
-      <button class="go btn-d" data-go="case">View case</button></div>
-    <div class="tiles">
-      <button class="tile olive" data-go="lease" aria-label="My lease">${pic('lease',1)}</button>
-      <button class="tile green" data-go="case" aria-label="My housing records">${pic('records',1)}</button>
-      <button class="tile teal" data-go="community" aria-label="My community">${pic('community',1)}</button>
-    </div>
+    <div class="hbs">${HOME_BTNS.map(homeBtn).join('')}</div>
     <div class="law"><div class="top">${pic('law')}<h2>My Rights</h2></div>
       ${LAWS.map(lawCard).join('')}
       <button class="all btn-o" data-go="rights">More rights${ic('chevR',16)}</button>
     </div>
-    <div class="h2" id="resources">Resources</div>
+    <div class="h2" id="resources">My Resources</div>
     <div class="rows">
       <button class="irow" data-toast="Opens sf.gov">${pic('city')}<div class="tx"><div class="v" style="font-size:15.5px">Housing Inspection Services</div><div class="s">City of San Francisco · request an inspection</div></div><span class="chev">${ic('chevR',18)}</span></button>
       <button class="irow" data-toast="Opens resource">${pic('legal')}<div class="tx"><div class="v" style="font-size:15.5px">Free tenant counseling</div><div class="s">Local tenant group · many languages</div></div><span class="chev">${ic('chevR',18)}</span></button>
     </div>` },
   rights: { url:'homi.app/rights', html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
-    <div class="h1" style="margin-bottom:12px">My rights</div>
-    <div class="tiles">${TOPICS.map((t,i)=>`<button class="tile ${TOPIC_COLORS[i]}" data-topic="${i}" aria-label="${t[1]}" aria-pressed="${i===0}">${pic(t[0],1)}</button>`).join('')}</div>
+    <div class="h1">My rights</div>
+    <div class="types" role="group" aria-label="Topic">${TOPICS.map((t,i)=>`<button data-topic="${i}" aria-pressed="${i===0}">${pic(t[0])}${t[1]}</button>`).join('')}</div>
     <div class="law" id="topic" aria-live="polite">${topicPanel(0)}</div>
     <p class="muted" style="margin-top:12px;text-align:center">Info, not legal advice.</p>` },
   upload: { url:'homi.app/lease/new', html:()=>`
     <button class="back" data-go="lease">${ic('chevL',18)}My lease</button>
     <div class="h1">New lease</div>
-    <div class="up"><button class="tile olive" data-act="read" aria-label="Take photos">${pic('camera',1)}</button><span>or</span>
-      <button class="tile green" data-act="read" aria-label="Upload file">${pic('upload',1)}</button>
-      <button class="listen" data-say="Add your new lease. Tap the camera to take a photo of each page. Or tap the page with the arrow to upload a file."><span class="pb">${ic('play',14)}</span>Help</button></div>` },
+    <div class="up"><div class="picks"><button data-act="read"><span class="tile olive">${pic('camera',1)}</span>Take photos</button>
+      <button data-act="read"><span class="tile green">${pic('upload',1)}</span>Upload file</button></div>
+      <button class="listen" data-say="Add your new lease. Tap Take photos to snap each page. Or tap Upload file."><span class="pb">${ic('play',14)}</span>Help</button></div>` },
   lease: { url:'homi.app/lease', html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
     <div class="h1">My lease</div>
     <p class="muted">2150 Mission St, Apt 3 · signed Nov 16, 2026</p>
-    <button class="go btn-d newlease" data-go="upload">${ic('plus',18)}New lease</button>
-    <div class="sec">From your lease</div>
-    <div class="rows">
-      ${[['owner','Landlord','Mission Home Rentals','Lease · page 1'],['rent','Monthly rent','$1,850','Lease · page 2'],['due','Payment due','1st of each month','Lease · page 2'],['dates','Lease dates','Nov 16, 2026 – Nov 15, 2027','Lease · page 1'],['deposit','Security deposit','$1,850','Lease · page 3'],['pets','Pets','Not allowed','Lease · page 4'],['you','Your job','Pay rent on time, keep it clean, report repairs in writing','Lease · page 4'],['landlord','Landlord’s job','Repairs, heat, water and building safety','Lease · page 5']]
-        .map(r=>`<div class="irow" data-say="${r[1]}: ${r[2]}">${pic(r[0])}<div class="tx"><div class="l">${r[1]}</div><div class="v">${r[2]}</div><div class="s">${r[3]}</div></div><span class="pb o">${ic('play',14)}</span></div>`).join('')}
-    </div>
-    <div class="irow">${pic('pdf')}<div class="tx"><div class="v" style="font-size:15.5px">Original lease</div><div class="s">Lease_Mission_St.pdf · 8 pages</div></div><button class="pill" data-toast="Opens PDF">Open</button></div>` },
-  case: { url:'homi.app/cases/water-leak', html:()=>`
+    <div class="law" style="margin-top:14px;padding-top:6px">
+      ${LEASE.map(([p,l,v,d])=>card(p,l,v,`${l}: ${v}.`,d)).join('')}
+      <div class="lw one"><div class="r">${pic('pdf')}<div class="tx"><b>Original lease</b></div><button class="pill" data-toast="Opens PDF">Open</button></div></div></div>
+    <button class="newlease" data-go="upload">${ic('plus',18)}New lease</button>` },
+  records: { url:'homi.app/records', pre:a=>{ recs.open = new Set(a ? [a.slice(2)] : []); recs.edit = null; }, html:()=>`
     <button class="back" data-go="home">${ic('chevL',18)}My home</button>
-    ${ART.case()}
-    <span class="tag">Waiting for repair</span>
-    <div class="h1" style="margin-top:8px">Water leak — bedroom ceiling</div>
-    <button class="listen" data-say="Water leak in the bedroom ceiling. Leaking since November 16. On November 22 your landlord said he would send someone next week. No repair yet. Suggested next steps: send a written repair request. If it isn't fixed, ask the city for a housing inspection."><span class="pb">${ic('play',14)}</span>Listen to case summary</button>
-    <div class="ai"><div class="top"><span class="tag o">AI summary</span><button class="edit" data-edit>${ic('pen',13)}Correct</button></div>
-      <p class="lead" style="font-size:15.5px">Leaking since Nov 16. On Nov 22 your landlord said he would send someone “next week.” No repair yet.</p></div>
-    <div class="box"><h4>Next steps</h4><ol><li>Send a written repair request. Homi can draft it.</li><li>Not fixed? Ask the city for a housing inspection.</li></ol>
-      <button class="btn-d" style="width:100%;min-height:50px;border-radius:26px;font-weight:800;font-size:16px;margin-top:6px" data-act="draft">Draft request in WhatsApp</button></div>
-    <div class="tlhead"><h3>Timeline</h3><button class="pill" data-act="evidence">${ic('plus',16)}Add evidence</button></div>
-    <div class="legend"><span><i class="dotf"></i>Original</span><span><i class="doth"></i>AI summary — tap ✎ to fix</span></div>
-    <div class="tl">
-      <div class="ti ai2"><i class="doth"></i>${pic('drop')}<div><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 16</div><div class="t">Problem started</div><div class="b">The bedroom ceiling started leaking.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div></div>
-      <div class="ti ai2"><i class="doth"></i>${pic('phone')}<div><button class="pen" data-edit aria-label="Correct">${ic('pen',15)}</button><div class="d">Nov 20</div><div class="t">Call with landlord</div><div class="b">You called Mark. He said he was busy and would get back to you.</div><div class="f"><span class="tag o">AI summary</span>From your voice note</div></div></div>
-      <div class="ti"><i class="dotf"></i>${pic('chat')}<div><div class="d">Nov 22</div><div class="t">Message from landlord</div><div class="b">“Hi Ana, got your text. I’ll send someone to look at the ceiling next week. – Mark”</div><div class="f"><span class="tag ink">Original</span>Forwarded in WhatsApp</div></div></div>
-      <div class="ti"><i class="dotf"></i>${pic('camera')}<div><div class="d">Nov 30</div><div class="t">Photo of the leak</div><div class="b">Bedroom ceiling, this morning</div><div class="ph">${ART.photo()}</div><div class="f"><span class="tag ink">Original</span>Sent in WhatsApp</div></div></div>
-    </div>` },
+    <div class="h1">My records</div>
+    <p class="muted" id="recCount" role="status">${recCount()}</p>
+    <p class="only">${ic('lock',15)}Just for you. Never sent to your landlord.</p>
+    <button class="newlease" data-go="newissue">${ic('plus',18)}New record</button>
+    <ol class="tl" id="recList">${RECORDS.map(recCard).join('')}</ol>` },
+  newissue: { url:'homi.app/records/new', pre:()=>{ recs.type = recs.drafts.new?.type ?? null; }, html:()=>{ const d = recs.drafts.new || {}; return `
+    <button class="back" data-go="records">${ic('chevL',18)}My records</button>
+    <div class="h1">New record</div>
+    <p class="only">${ic('lock',15)}Just for you. Never sent to your landlord.</p>
+    <div class="types" role="group" aria-label="Issue">${ISSUE_TYPES.map(([p,n],i)=>`<button data-rec="type:${i}" aria-pressed="${recs.type===i}">${pic(p)}${n}</button>`).join('')}</div>
+    <textarea class="note" id="note" rows="3" aria-label="What happened?" placeholder="What happened?">${esc(d.t||'')}</textarea>
+    <div class="act2">${photoBtn(d.ph)}<button class="btn-k" id="addIssue" data-rec="add"${recs.type===null?' disabled':''}>Save</button></div>`; } },
   community: { url:'homi.app/community', full:true, init:()=>openMap(), html:()=>`
     <div class="in"><button class="back" data-go="home">${ic('chevL',18)}My home</button>
       <div class="h1">My community</div><p class="muted" id="count" role="status"></p>
       <div class="seg" role="group" aria-label="Tenants">${[['all','All'],['now','Current'],['past','Past']].map(([k,n])=>`<button data-cm="status:${k}">${n}</button>`).join('')}</div></div>
-    <div class="chips" role="group" aria-label="Issues">${Object.entries(ISSUES).map(([k,[p,n]])=>`<button data-cm="issue:${k}">${pic(p)}${n}</button>`).join('')}</div>
-    <div class="mapwrap"><div id="map"></div><span class="approx">Areas are approximate</span><div id="sheetC"></div></div>` }
+    <div class="sec in" id="issuesH" style="margin:2px 0 6px">Issues</div>
+    <div class="chips" role="group" aria-labelledby="issuesH">${Object.entries(ISSUES).map(([k,[p,n]])=>`<button data-cm="issue:${k}">${pic(p)}${n}</button>`).join('')}</div>
+    <div class="mapwrap"><div id="map"></div><span class="approx">Areas are approximate</span><button id="veil" data-cm="close" aria-label="Close"></button><div id="sheetC"></div></div>` }
 };
+/* ================= My records ================= */
+/* Sample issues, newest first. ev = [icon, when, what, details, photo?] */
+const RECORDS = [
+  { id:'leak', p:'drop', title:'Bedroom leak', at:'Nov 16', ev:[
+    ['pen','Nov 16, 9:30 PM','Note added','The ceiling started leaking.'],
+    ['phone','Nov 20, 4:30 PM','Called landlord','He said he was busy.'],
+    ['chat','Nov 22, 10:05 AM','Landlord texted','“I’ll send someone to look at the ceiling next week. – Mark”'],
+    ['mic','Nov 30, 6:12 PM','Voice note added','“My ceiling has been leaking for two weeks, and my landlord hasn’t fixed it.”'],
+    ['cam','Nov 30, 6:14 PM','Photo added','Bedroom ceiling.',1]] },
+  { id:'pests', p:'bug', title:'Cockroaches in kitchen', at:'Oct 3', ev:[
+    ['pen','Oct 3, 8:40 AM','Note added','Found them under the sink.'],
+    ['cam','Oct 3, 8:42 AM','Photo added','Under the sink.',1],
+    ['chat','Oct 5, 9:15 AM','Texted landlord','Asked for pest control.'],
+    ['person','Oct 14, 1:00 PM','Pest control came','They sprayed once.'],
+    ['cam','Nov 2, 9:05 PM','Photo added','They’re back.',1]] },
+  { id:'entry', p:'bell', title:'Came in without notice', at:'Aug 14', done:true, ev:[
+    ['pen','Aug 14, 7:20 PM','Note added','Landlord came in while I was at work.'],
+    ['chat','Aug 15, 8:00 AM','Texted landlord','Asked for 24-hour notice.'],
+    ['check2','Aug 17, 11:30 AM','Fixed','They agreed to give notice.']] },
+  { id:'lock', p:'lock', title:'Broken front lock', at:'Jun 2', done:true, ev:[
+    ['cam','Jun 2, 6:50 PM','Photo added','The door won’t lock.',1],
+    ['phone','Jun 2, 7:00 PM','Called landlord','Asked for a repair.'],
+    ['check2','Jun 4, 2:10 PM','Fixed','New lock put in.']] },
+  { id:'heat', p:'heat', title:'No heat', at:'Jan 9', done:true, ev:[
+    ['mic','Jan 9, 7:15 AM','Voice note added','“The heater stopped last night.”'],
+    ['cam','Jan 9, 7:18 AM','Photo added','The heater is off.',1],
+    ['doc','Jan 10, 5:00 PM','Letter sent','Asked for a repair in writing.'],
+    ['check2','Jan 22, 3:45 PM','Fixed','The heater works again.']] }
+];
+const ISSUE_TYPES = [['drop','Leak'],['bug','Pests'],['heat','Heat'],['lock','Lock'],['bell','Entry'],['rights','Other']];
+const recs = { open:new Set(), edit:null, type:null, drafts:{} };
+/* Unsaved notes stay until they are saved, even after leaving the page */
+const draft = () => recs.drafts[$('#addIssue') ? 'new' : recs.edit] ??= {};
+const photoBtn = on => `<button class="btn-o" data-rec="photo" aria-pressed="${!!on}">${ic(on?'check2':'cam',18)}${on?'Added':'Photo'}</button>`;
+const attr = s => esc(s).replace(/"/g,'&quot;');
+const recCount = () => { const n = RECORDS.filter(c=>!c.done).length; return `${n} not fixed · ${RECORDS.length-n} fixed`; };
+const recPhoto = p => p==='drop' ? ART.photo() : svg('0 0 120 80', `<rect width="120" height="80" fill="${P[p][0]==='#fff'?C.mi:P[p][0]}"/><g transform="translate(30 10) scale(1.25)">${P[p][1]}</g>`, '');
+function recCard(c){
+  const open = recs.open.has(c.id), edit = recs.edit===c.id, state = c.done ? 'Fixed' : 'Not fixed', d = recs.drafts[c.id] || {};
+  const say = [`${c.title}. ${state}. Started ${c.at}.`, ...(open ? c.ev.map(e=>`${e[1]}: ${e[2]}. ${e[3]}`) : [])].join(' ');
+  return `<li class="lw is${c.done?' done':''}" id="i-${c.id}"><i class="dot">${c.done?ic('check2',13):''}</i>
+    <div class="r">${pic(c.p)}<div class="tx"><div class="l">${c.at}<span class="tag${c.done?' ok':''}">${state}</span></div><b>${c.title}</b></div><button class="say" data-say="${attr(say)}" aria-label="Listen: ${c.title}"><span class="pb o">${ic('play',14)}</span></button></div>
+    <div class="row"><button class="more" data-rec="more:${c.id}" aria-expanded="${open}"><span>See ${open?'less':'more'}</span>${ic('chevR',15)}</button><button class="ed" data-rec="edit:${c.id}" aria-expanded="${edit}" aria-label="${edit?'Close':`Add: ${c.title}`}">${ic(edit?'x':'plus',15)}${edit?'Close':'Add'}</button></div>
+    ${edit ? `<div class="add"><button class="memo${d.vo?' got':''}" data-rec="memo:${c.id}">${ic(d.vo?'check2':'mic',18)}${d.vo?'Memo added':'Voice memo'}</button>
+      <input class="note ttl" id="ttl" aria-label="Title" placeholder="Title" autocomplete="off" value="${attr(d.h||'')}">
+      <textarea class="note" id="note" rows="2" aria-label="Details" placeholder="Details">${esc(d.t||'')}</textarea>
+      <div class="act2">${photoBtn(d.ph)}<button class="btn-k" data-rec="save:${c.id}">Save</button></div>
+      <button class="link" data-rec="done:${c.id}">Mark ${c.done?'not fixed':'fixed'}</button></div>` : ''}
+    ${open ? `<div class="det"><ol class="ev">${c.ev.map(([i,when,what,txt,ph])=>`<li><span class="ei">${ic(i,15)}</span><div><div class="l">${when}</div><b>${esc(what)}</b>${txt?`<p>${esc(txt)}</p>`:''}${ph?`<div class="ph">${recPhoto(c.p)}</div>`:''}</div></li>`).join('')}</ol></div>` : ''}</li>`;
+}
+/* Voice memo: pretend recording, then the words land in the fields so they can be fixed */
+const MEMOS = { drop:['Leak got bigger','Water is dripping on the bed now.'], bug:['Still seeing them','I saw two more by the stove.'], heat:['Heat is out again','It’s been cold since this morning.'],
+  lock:['Lock is stuck','The key won’t turn.'], bell:['Came in again','They came in today with no notice.'], rights:['It happened again','Same problem as before.'] };
+let memo = null;
+function startMemo(c){
+  stopSpeak(); const b = $('.memo'); let n = 0;
+  const draw = () => b.innerHTML = `<i class="rdot"></i>${fmt(n)}<span>Stop</span>`;
+  b.classList.remove('got'); b.classList.add('on'); draw();
+  memo = { c, b, t:setInterval(()=>{ if(!b.isConnected) return endMemo(); n++; draw(); },1000) };
+}
+function endMemo(){ if(memo) clearInterval(memo.t); memo = null; }
+function stopMemo(){
+  const { c, b } = memo, [h,t] = MEMOS[c.p], f = $('#ttl'), d = $('#note'); endMemo();
+  if(!f.value.trim()) f.value = h;
+  if(!d.value.includes(t)) d.value = (d.value.trim()+' '+t).trim();
+  b.classList.remove('on'); b.classList.add('got'); b.innerHTML = ic('check2',18)+'Memo added';
+  Object.assign(recs.drafts[c.id] ??= {}, { h:f.value, t:d.value, vo:true });
+}
+function drawRecord(c){ stopSpeak(); if(memo) stopMemo(); $('#i-'+c.id).outerHTML = recCard(c); $('#recCount').textContent = recCount(); }
+function recordAct(cmd){
+  const [a,v] = cmd.split(':'), c = RECORDS.find(x=>x.id===v);
+  const photo = () => $('[data-rec="photo"]').getAttribute('aria-pressed')==='true';
+  if(a==='more'){ recs.open.has(v) ? recs.open.delete(v) : recs.open.add(v); if(recs.edit===v) recs.edit = null; drawRecord(c); $(`[data-rec="more:${v}"]`).focus(); }
+  if(a==='edit'){
+    const old = RECORDS.find(x=>x.id===recs.edit);
+    recs.edit = recs.edit===v ? null : v; if(recs.edit) recs.open.add(v);
+    if(old && old!==c) drawRecord(old);
+    drawRecord(c); (recs.edit ? $('.memo') : $(`[data-rec="edit:${v}"]`)).focus();
+  }
+  if(a==='photo'){ const on = !photo(); draft().ph = on; $('[data-rec="photo"]').outerHTML = photoBtn(on); $('[data-rec="photo"]').focus(); }
+  if(a==='memo') memo ? stopMemo() : startMemo(c);
+  if(a==='save'){
+    if(memo) stopMemo();
+    const h = $('#ttl').value.trim(), t = $('#note').value.trim(), ph = photo(), vo = $('.memo').classList.contains('got');
+    if(!h && !t && !ph){ $('#ttl').focus(); return; }
+    const kind = [vo && 'Voice memo', ph && 'Photo'].filter(Boolean).join(' + ') || 'Note';
+    c.ev.push([vo?'mic':ph?'cam':'pen', h?`Today · ${kind}`:'Today', h||`${kind} added`, t, ph?1:0]); delete recs.drafts[v]; recs.edit = null; drawRecord(c); toast('Saved');
+  }
+  if(a==='done'){ c.done = !c.done; c.ev.push(c.done ? ['check2','Today','Fixed',''] : ['pen','Today','Not fixed','']); recs.edit = null; drawRecord(c); toast(c.done?'Fixed':'Not fixed'); }
+  if(a==='type'){ recs.type = draft().type = +v; document.querySelectorAll('.types button').forEach((b,i)=>b.setAttribute('aria-pressed', i===recs.type)); $('#addIssue').disabled = false; }
+  if(a==='add'){
+    const [p,n] = ISSUE_TYPES[recs.type], t = $('#note').value.trim(), id = 'n'+RECORDS.length;
+    RECORDS.unshift({ id, p, title:n==='Other'?'Other problem':n, at:'Today', ev:[photo() ? ['cam','Today','Photo added',t,1] : ['pen','Today','Note added',t]] });
+    delete recs.drafts.new; openWeb('records','i-'+id); toast('Saved');
+  }
+}
+
 /* ================= Community map ================= */
 const LANDLORD = 'Mission Home Rentals';
 const ISSUES = { leak:['drop','Leaks'], pests:['bug','Pests'], heat:['heat','Heat'], evict:['door','Eviction'], deposit:['deposit','Deposit'] };
@@ -983,6 +1128,7 @@ function drawCommunity(){
     el.classList.toggle('picked', cm.mode!=='view' && on); el.style.display = vis.includes(i) ? '' : 'none'; });
   cm.map?.getSource('areas')?.setData(areas());
   $('#count').textContent = `${vis.length} ${vis.length===1?'renter':'renters'} with ${LANDLORD}`;
+  $('#veil').classList.toggle('on', cm.sel!==null); $('#map').inert = cm.sel!==null;
   $('#sheetC').innerHTML = communitySheet(vis);
 }
 const faces = () => `<div class="faces">${[...cm.group].map(i=>face(RENTERS[i].look)).join('')}</div>`;
@@ -1029,7 +1175,7 @@ function communityAct(cmd){
 
 function openWeb(name, anchor){
   const p = PAGES[name]; if(!p) return;
-  closeMap(); $('#page').classList.toggle('full', !!p.full);
+  stopSpeak(); if(memo) stopMemo(); closeMap(); p.pre && p.pre(anchor); $('#page').classList.toggle('full', !!p.full);
   $('#url').textContent = p.url; $('#page').innerHTML = p.html(); $('#page').scrollTop = 0;
   show('web'); p.init && p.init();
   if(anchor) setTimeout(()=>{ const a = document.getElementById(anchor); a && a.scrollIntoView({behavior:'smooth'}); }, 50);
@@ -1047,7 +1193,7 @@ async function readLease(){
 function backToChat(){ show('chat'); scroll(); }
 
 $('#web').addEventListener('click', e=>{
-  const t = e.target.closest('[data-cm],[data-lang],[data-more],[data-topic],[data-go],[data-act],[data-say],[data-edit],[data-toast]'); if(!t) return;
+  const t = e.target.closest('[data-cm],[data-rec],[data-lang],[data-more],[data-topic],[data-go],[data-act],[data-say],[data-toast]'); if(!t) return;
   if(t.hasAttribute('data-more')){
     const d = t.nextElementSibling, open = d.hidden, say = t.parentNode.querySelector('.say');
     stopSpeak(); d.hidden = !open; t.setAttribute('aria-expanded', open); t.firstElementChild.textContent = open ? 'See less' : 'See more';
@@ -1056,32 +1202,24 @@ $('#web').addEventListener('click', e=>{
     return;
   }
   if(t.dataset.cm) return communityAct(t.dataset.cm);
+  if(t.dataset.rec) return recordAct(t.dataset.rec);
   if(t.dataset.lang){
     lang = t.dataset.lang;
     t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b===t)); return;
   }
   if(t.dataset.topic){
     stopSpeak(); $('#topic').innerHTML = topicPanel(+t.dataset.topic);
-    t.parentNode.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed', b===t)); return;
+    t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b===t)); return;
   }
   if(t.dataset.go) return openWeb(t.dataset.go, t.dataset.anchor);
   if(t.dataset.say !== undefined) return speak(t.dataset.say, t);
   if(t.dataset.toast) return toast(t.dataset.toast);
-  if(t.hasAttribute('data-edit')){
-    const card = t.closest('.ti,.ai'); const txt = card.querySelector('.b,.lead');
-    const on = txt.getAttribute('contenteditable')==='true';
-    txt.setAttribute('contenteditable', on?'false':'true');
-    if(!on){ txt.focus(); t.innerHTML = t.classList.contains('pen') ? ic('check2',15) : `${ic('check2',13)}Save`; }
-    else { t.innerHTML = t.classList.contains('pen') ? ic('pen',15) : `${ic('pen',13)}Correct`; toast('Saved'); }
-    return;
-  }
   const a = t.dataset.act;
   if(a==='read') readLease();
   if(a==='wa') backToChat();
-  if(a==='voice'){ backToChat(); setTimeout(startRec, 250); }
-  if(a==='draft'){ backToChat(); st.started=true; if(!st.busy){ disableOpts(); userText('Draft a repair request'); go('draft'); } }
-  if(a==='evidence'){ backToChat(); st.started=true; if(!st.busy){ disableOpts(); userText('Add evidence'); go('add_evidence'); } }
+  if(a==='voice'){ if(memo) stopMemo(); backToChat(); setTimeout(startRec, 250); }
 });
+$('#web').addEventListener('input', e=>{ const k = {ttl:'h',note:'t'}[e.target.id]; if(k) draft()[k] = e.target.value; });
 $('#webX').onclick = backToChat;
 $('#pinBar').onclick = () => openWeb('home');
 
@@ -1107,11 +1245,11 @@ const JUMPS = [
                       ['Choose a start', ()=> jumpChat('English','start',{min:3})]]],
   ['Lease', [['Upload lease', ()=> jumpChat('Create my private space','upload',{space:true, min:4})],
                  ['Explain lease', ()=> jumpChat('Understand my lease','lease_explain',{space:true, min:7})]]],
-  ['Cases', [['Describe it', ()=> jumpChat('Get help with a problem','problem',{space:true, hour:18, min:12})],
+  ['Records', [['Describe it', ()=> jumpChat('Get help with a problem','problem',{space:true, hour:18, min:12})],
                    ['Options', ()=> jumpChat(null,'options',{space:true, hour:18, min:18})]]],
   ['Community', [['Discover', ()=> jumpChat('Connect with community','comm',{space:true, hour:18, min:24})]]],
   ['Web app', [['Home', ()=> openWeb('home')],['My lease', ()=> openWeb('lease')],
-                   ['My cases', ()=> openWeb('case')],['My community', ()=> openWeb('community')],['My rights', ()=> openWeb('rights')]]],
+                   ['My records', ()=> openWeb('records')],['My community', ()=> openWeb('community')],['My rights', ()=> openWeb('rights')]]],
 ];
 function renderJumps(target, close){
   target.innerHTML = JUMPS.map(([g,items],gi)=>`<h2>${g}</h2>`+items.map(([l],ii)=>`<button class="jump" data-g="${gi}" data-i="${ii}">${l}</button>`).join('')).join('');
