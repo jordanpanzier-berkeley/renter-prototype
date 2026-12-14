@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Homi — prototype</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="anonymous">
 <script defer src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +31,7 @@ svg{display:block;flex:none}
 #nav h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g600);margin:16px 0 6px}
 .jump{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px}
 .jump:hover{background:#fff}
+.jump .num{font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px;background:#1a1a1a;color:#fff;flex:none}
 #phone{width:390px;height:844px;border-radius:48px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.18);flex:none}
 #screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
@@ -60,6 +62,7 @@ svg{display:block;flex:none}
 .pinic{width:30px;height:30px;border-radius:8px;background:#E7F5EF;color:var(--wa-action);display:grid;place-items:center}
 .pt{flex:1;line-height:1.25}.pt b{font-size:15px;display:block}.pt span{font-size:13px;color:var(--ink2)}
 .pino{color:var(--wa-action);font-weight:600;font-size:15px}
+#homiChat{flex:1;width:100%;height:100%;border:0;display:block}
 #chatBody{flex:1;overflow-y:auto;background:var(--wa-bg);padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;
   background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
 .notice{align-self:center;background:var(--wa-notice);color:#54656F;font-size:12.5px;padding:6px 10px;border-radius:8px;text-align:center;max-width:300px;display:flex;gap:6px;align-items:center}
@@ -339,8 +342,15 @@ svg{display:block;flex:none}
   <div id="phone"><div id="screen">
 
 
-    <!-- WhatsApp chat -->
+    <!-- WhatsApp chat: the Homi chat app (built from the homi repo into whatsapp/).
+         The page's side menu and web app talk to it with postMessage. -->
     <section id="chat" class="view">
+      <iframe id="homiChat" src="whatsapp/index.html?embed" title="Homi WhatsApp chat"></iframe>
+    </section>
+
+    <!-- Previous WhatsApp chat, replaced by the one above (Dec 2026). Kept hidden because
+         the web app's script still refers to it; the whole old version is in backup/. -->
+    <section id="chatOld" hidden>
       <div class="status dark"><span>9:41</span><span class="ic"><i data-i="signal"></i><i data-i="wifi"></i><i data-i="batt"></i></span></div>
       <div class="wa-head">
         <button class="ib" aria-label="Back" data-toast="Chat list not in demo"><i data-i="chevL" data-s="22"></i></button>
@@ -1151,10 +1161,14 @@ function communitySheet(vis){
   if(!vis.length) return `<div class="card"><b>No renters found</b><div class="act"><button class="btn-o" data-cm="clear">Clear filters</button></div></div>`;
   return `<button class="btn-d grp" data-cm="group">${ic('people',20)}Group message</button>`;
 }
+/* ---------- The Homi chat (iframe #homiChat) ---------- */
+function homiChat(type, data={}){ $('#homiChat').contentWindow.postMessage({source:'homi-parent', type, ...data}, '*'); }
+window.addEventListener('message', e=>{
+  const m = e.data; if(!m || m.source!=='homi-chat') return;
+  if(m.type==='open-web') openWeb('home');   /* the header link homi.app/home */
+});
 function tellChat(text){ /* the request continues in WhatsApp */
-  if(!st.started){ st.started = true; input.value=''; syncSend(); clearHint(); }
-  if(!st.cur && !st.busy) st.cur = {};
-  botMsg(T(text));
+  homiChat('say', {text});
 }
 function communityAct(cmd){
   const [a,v] = cmd.split(':');
@@ -1217,7 +1231,7 @@ $('#web').addEventListener('click', e=>{
   const a = t.dataset.act;
   if(a==='read') readLease();
   if(a==='wa') backToChat();
-  if(a==='voice'){ if(memo) stopMemo(); backToChat(); setTimeout(startRec, 250); }
+  if(a==='voice'){ if(memo) stopMemo(); backToChat(); }
 });
 $('#web').addEventListener('input', e=>{ const k = {ttl:'h',note:'t'}[e.target.id]; if(k) draft()[k] = e.target.value; });
 $('#webX').onclick = backToChat;
@@ -1231,7 +1245,7 @@ function resetChat(){
   append('Today', 'chip-date');
 }
 function startChat(prefill=true){
-  resetChat(); show('chat');
+  resetChat(); show('chat'); homiChat('restart');
   if(prefill){ input.value = 'Hi Homi! I need help with my home.'; syncSend(); sendBtn.classList.add('pulse'); }
 }
 function jumpChat(user, step, opts={}){
@@ -1240,20 +1254,29 @@ function jumpChat(user, step, opts={}){
   if(user) userText(user);
   go(step);
 }
+/* The chat parts are the Homi chat's own menu (homi repo, src/flows/menu.ts). */
+const chatJump = number => () => { show('chat'); homiChat('jump', {number}); };
+/* [number, title, items]; each item is [label, action, number]. The chat
+   numbers match the Homi chat's own menu (homi repo, src/flows/menu.ts). */
 const JUMPS = [
-  ['Onboarding', [['Start chat', ()=> startChat()],
-                      ['Choose a start', ()=> jumpChat('English','start',{min:3})]]],
-  ['Lease', [['Upload lease', ()=> jumpChat('Create my private space','upload',{space:true, min:4})],
-                 ['Explain lease', ()=> jumpChat('Understand my lease','lease_explain',{space:true, min:7})]]],
-  ['Records', [['Describe it', ()=> jumpChat('Get help with a problem','problem',{space:true, hour:18, min:12})],
-                   ['Options', ()=> jumpChat(null,'options',{space:true, hour:18, min:18})]]],
-  ['Community', [['Discover', ()=> jumpChat('Connect with community','comm',{space:true, hour:18, min:24})]]],
-  ['Web app', [['Home', ()=> openWeb('home')],['My lease', ()=> openWeb('lease')],
-                   ['My records', ()=> openWeb('records')],['My community', ()=> openWeb('community')],['My rights', ()=> openWeb('rights')]]],
+  ['1', 'Onboarding', [['Start chat', ()=> startChat(), '1.1'],
+                      ['Choose a language', chatJump('1.2'), '1.2'],
+                      ['How can I help?', chatJump('1.3'), '1.3']]],
+  ['2', 'Problem', [['Describe it', chatJump('2.1'), '2.1'],
+                  ['Safety check', chatJump('2.3'), '2.3'],
+                  ['Where you live', chatJump('2.4'), '2.4'],
+                  ['Send the letter', chatJump('2.5'), '2.5'],
+                  ['Read the letter', chatJump('2.6'), '2.6'],
+                  ['Next step', chatJump('2.8'), '2.8'],
+                  ['Immigration worry', chatJump('2.11'), '2.11'],
+                  ['Find help', chatJump('2.12'), '2.12']]],
+  ['3', 'Web app', [['Home', ()=> openWeb('home'), '3.1'],['My lease', ()=> openWeb('lease'), '3.2'],
+                   ['My records', ()=> openWeb('records'), '3.3'],['My community', ()=> openWeb('community'), '3.4'],['My rights', ()=> openWeb('rights'), '3.5']]],
+  ['', 'Backup', [['Previous version', ()=> { location.href = 'backup/'; }]]],
 ];
 function renderJumps(target, close){
-  target.innerHTML = JUMPS.map(([g,items],gi)=>`<h2>${g}</h2>`+items.map(([l],ii)=>`<button class="jump" data-g="${gi}" data-i="${ii}">${l}</button>`).join('')).join('');
-  target.querySelectorAll('.jump').forEach(b=> b.onclick = ()=>{ close&&close(); JUMPS[b.dataset.g][1][b.dataset.i][1](); });
+  target.innerHTML = JUMPS.map(([n,g,items],gi)=>`<h2>${n?n+' · ':''}${g}</h2>`+items.map(([l,,num],ii)=>`<button class="jump" data-g="${gi}" data-i="${ii}">${num?`<span class="num">${num}</span>`:''}${l}</button>`).join('')).join('');
+  target.querySelectorAll('.jump').forEach(b=> b.onclick = ()=>{ close&&close(); JUMPS[b.dataset.g][2][b.dataset.i][1](); });
 }
 renderJumps($('#jumps'));
 renderJumps($('#jumps2'), ()=> $('#sheet').classList.remove('on'));
