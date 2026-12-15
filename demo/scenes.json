@@ -7,6 +7,12 @@
     ],
     "three-parts": [
       "three-parts"
+    ],
+    "mold": [
+      "mold-start-chat",
+      "mold-check-lease",
+      "mold-document-it",
+      "mold-same-landlord"
     ]
   },
   "scenes": {
@@ -252,6 +258,26 @@
           "maxWidth": 420
         }
       ]
+    },
+    "mold-start-chat": {
+      "title": "Mold · Start chat",
+      "video": "videos/mold-1-start-chat.mp4",
+      "speed": 1
+    },
+    "mold-check-lease": {
+      "title": "Mold · Check the lease",
+      "video": "videos/mold-2-check-lease.mp4",
+      "speed": 1
+    },
+    "mold-document-it": {
+      "title": "Mold · Document it",
+      "video": "videos/mold-3-document-it.mp4",
+      "speed": 1
+    },
+    "mold-same-landlord": {
+      "title": "Mold · Same landlord",
+      "video": "videos/mold-4-same-landlord.mp4",
+      "speed": 1
     }
   },
   "live": {
