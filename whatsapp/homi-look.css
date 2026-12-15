@@ -1,0 +1,19 @@
+/* Homi look for the WhatsApp chat: matches the web app (logo, green mascot, Righteous captions).
+   Loaded after the built CSS, so it only overrides. Pictures are in homi/. */
+
+/* Logo: profile picture in the header and on Homi's voice notes */
+.homi-avatar{background:#4fd8a6}
+.homi-avatar__face{content:url(homi/logo.svg);inset:0;width:100%;height:100%}
+
+/* Mascot stickers, in the web app's green */
+.wa-sticker__face--thinking{content:url(homi/mascot-thinking.svg)}
+.wa-sticker__face--concerned{content:url(homi/mascot-concerned.svg)}
+.wa-sticker__face--searching{content:url(homi/mascot-searching.svg)}
+.wa-sticker__face--neutral{content:url(homi/mascot-neutral.svg)}
+.wa-sticker__face--encouraging{content:url(homi/mascot-encouraging.svg)}
+.wa-sticker__caption{background:#bfffe6;box-shadow:0 3px 0 #4fd8a6}
+.wa-sticker__caption p{font-family:"Righteous","Atkinson Hyperlegible",sans-serif;font-weight:400;color:#16261d}
+
+/* Photos the renter sends: green bubble on the right */
+.wa-row--out .wa-image{background:var(--wa-bubble-out);border-radius:8px 2px 8px 8px}
+.wa-row--out .wa-image__picture{object-fit:cover}

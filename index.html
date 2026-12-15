@@ -166,6 +166,7 @@ svg{display:block;flex:none}
 .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.05em;padding:4px 9px;border-radius:12px;background:var(--rdD);color:#fff;text-transform:uppercase}
 .tag.ink{background:var(--ink)}
 .tag.o{background:#fff;color:var(--ink);border:1.5px dashed var(--ink)}
+.hometop{display:flex;align-items:center;margin-bottom:10px}.hometop .logo{width:30px;height:30px}.hometop .lang{margin-bottom:0}
 .lang{display:flex;width:max-content;margin:0 0 10px auto;padding:2px;border-radius:26px;background:var(--mi)}
 .lang button{position:relative;min-height:28px;min-width:68px;padding:0 10px;border-radius:24px;font-size:13px;font-weight:800}
 .lang button:after{content:"";position:absolute;inset:-8px 0} /* 44px tap area */
@@ -904,7 +905,7 @@ const topicPanel = i => `<div class="top">${pic(TOPICS[i][0])}<h2>${TOPICS[i][1]
 let lang = 'en'; /* toggle only: Spanish pages aren't built */
 const PAGES = {
   home: { url:'homi.app/home', html:()=>`
-    <div class="lang" role="group" aria-label="Language">${[['en','English'],['es','Español']].map(([c,n])=>`<button data-lang="${c}" lang="${c}" aria-pressed="${lang===c}">${n}</button>`).join('')}</div>
+    <div class="hometop"><img class="logo" src="favicon.svg" alt="Homi"><div class="lang" role="group" aria-label="Language">${[['en','English'],['es','Español']].map(([c,n])=>`<button data-lang="${c}" lang="${c}" aria-pressed="${lang===c}">${n}</button>`).join('')}</div></div>
     <div class="hbs">${HOME_BTNS.map(homeBtn).join('')}</div>
     <div class="law"><div class="top">${pic('law')}<h2>My Rights</h2></div>
       ${LAWS.map(lawCard).join('')}
@@ -1245,7 +1246,7 @@ function resetChat(){
   append('Today', 'chip-date');
 }
 function startChat(prefill=true){
-  resetChat(); show('chat'); homiChat('restart');
+  resetChat(); chatGo('flowB');
   if(prefill){ input.value = 'Hi Homi! I need help with my home.'; syncSend(); sendBtn.classList.add('pulse'); }
 }
 function jumpChat(user, step, opts={}){
@@ -1255,7 +1256,15 @@ function jumpChat(user, step, opts={}){
   go(step);
 }
 /* The chat parts are the Homi chat's own menu (homi repo, src/flows/menu.ts). */
-const chatJump = number => () => { show('chat'); homiChat('jump', {number}); };
+/* Two chat stories: flowB (eviction letter) and flowMold (mold). Switching story reloads the chat at that step. */
+let chatFlow = 'flowB';
+function chatGo(flow, number){
+  show('chat');
+  if(flow !== chatFlow){ chatFlow = flow; $('#homiChat').src = `whatsapp/index.html?embed&flow=${flow}${number ? '&jump='+number : ''}`; }
+  else number ? homiChat('jump', {number}) : homiChat('restart');
+}
+const chatJump = number => () => chatGo('flowB', number);
+const moldJump = number => () => chatGo('flowMold', number);
 /* [number, title, items]; each item is [label, action, number]. The chat
    numbers match the Homi chat's own menu (homi repo, src/flows/menu.ts). */
 const JUMPS = [
@@ -1272,6 +1281,10 @@ const JUMPS = [
                   ['Find help', chatJump('2.12'), '2.12']]],
   ['3', 'Web app', [['Home', ()=> openWeb('home'), '3.1'],['My lease', ()=> openWeb('lease'), '3.2'],
                    ['My records', ()=> openWeb('records'), '3.3'],['My community', ()=> openWeb('community'), '3.4'],['My rights', ()=> openWeb('rights'), '3.5']]],
+  ['4', 'Mold', [['Start chat', moldJump('4.1'), '4.1'],
+                ['Check the lease', moldJump('4.2'), '4.2'],
+                ['Document it', moldJump('4.3'), '4.3'],
+                ['Same landlord', moldJump('4.4'), '4.4']]],
   ['', 'Backup', [['Previous version', ()=> { location.href = 'backup/'; }]]],
 ];
 function renderJumps(target, close){
