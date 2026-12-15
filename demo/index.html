@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Homi — demo</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<!--
+  Homi demo reel: plays screen recordings of the prototype ("scenes") inside a
+  phone frame, with speed control, holds and annotations, and exports the reel
+  as a video. Scenes and reels: scenes.json. How to use: README.md.
+  Hidden page: not linked from the prototype.
+-->
+<main id="stage-wrap">
+  <canvas id="stage" width="1920" height="1080" aria-label="Homi demo"></canvas>
+  <button id="start" hidden>
+    <span class="start__play" aria-hidden="true">▶</span>
+    <span>Play demo</span>
+  </button>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<div id="bar" role="toolbar" aria-label="Demo controls">
+  <div class="bar__row">
+    <button data-act="prev" aria-label="Previous scene" title="Previous scene (←)">⏮</button>
+    <button data-act="play" aria-label="Play" title="Play / pause (Space)" class="bar__play">▶</button>
+    <button data-act="replay" aria-label="Replay scene" title="Replay scene (R)">↺</button>
+    <button data-act="next" aria-label="Next scene" title="Next scene (→)">⏭</button>
+    <span class="bar__scene"><b id="sceneName">–</b> <span id="sceneCount"></span></span>
+    <span class="bar__spacer"></span>
+    <button data-act="slower" aria-label="Slower" title="Slower (−)">−</button>
+    <span id="speed" class="bar__speed" title="Speed">1×</span>
+    <button data-act="faster" aria-label="Faster" title="Faster (+)">+</button>
+    <button data-act="loop" aria-label="Loop" aria-pressed="false" title="Loop the reel (L)" id="loopBtn">🔁</button>
+    <button data-act="mute" aria-label="Sound off" title="Sound (M)" id="muteBtn">🔇</button>
+    <button data-act="full" aria-label="Full screen" title="Full screen (F)">⛶</button>
+    <button data-act="export" class="bar__export" title="Export the reel as a video">Export video</button>
+  </div>
+  <div id="progress" aria-hidden="true"><div id="progressFill"></div></div>
+</div>
+
+<script src="demo.js"></script>
+</body>
+</html>
